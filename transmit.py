@@ -1480,18 +1480,18 @@ if __name__ == "__main__":
 					sleep(0.6)
 		elif (mode == 'e'):  
 
-			query = ["lsusb", "|", "grep", "RTL"]
+			query = ["lsusb"]
 			try:
 				result = subprocess.run(query, capture_output=True, text=True, check=True)
 				print(f"Command run was: {query}")
 				rtl_present = "RTL" in result.stdout.strip()
-				print(f"Output of the command (stdout): {rtl_status}")
+				print(f"Output of the command (stdout): {rtl_present}")
 			except subprocess.CalledProcessError as e:
-		#		print(f"Command failed with return code: {e.returncode}")
+				print(f"Command failed with return code: {e.returncode}")
 				print(f"Command run was: {e.cmd}")
 				rtl_present = "RTL" in e.stdout.strip()
 				print(f"Output of the command (stdout): {e.stdout}")
-		#		print(f"Error output of the command (stderr): {e.stderr}")
+				print(f"Error output of the command (stderr): {e.stderr}")
 					
 			if rtl_present:
 				print("Cross Band Linear Transponder Mode")
