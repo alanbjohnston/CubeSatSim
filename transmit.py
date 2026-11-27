@@ -681,14 +681,6 @@ setup(txc_pin, "up")
 setup(green, "out")
 output(powerPin, 1)
 
-transmit = False
-txLed = 27
-if input(12) == False:
-	print("LPF present")
-	transmit = True
-else:
-	print("No LPF")
-
 setup(txLed, "out")
 
 setup(pd, "out")
@@ -737,7 +729,7 @@ if __name__ == "__main__":
 			skip = True
 			print("Skipping delay and CW ID")
 			
-	print(transmit)
+#	print(transmit)
 
 	uptime_time = 55  #  55 second boot time if Pi Zero 
 	try:
@@ -1048,7 +1040,14 @@ if __name__ == "__main__":
 		else:
 			print("Don't transmit CW ID since command_tx is False or APRS mode or change of mode")
 	
-		
+	transmit = False
+	txLed = 27
+	if input(12) == False:
+		print("LPF present")
+		transmit = True
+	else:
+		print("No LPF")
+	
 	if (transmit):
 #		print 'Length: ', len(sys.argv)
     
