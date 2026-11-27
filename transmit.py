@@ -337,10 +337,23 @@ def start_repeater(tx_freq_hz, rx_freq_hz):
 		print(txr)
 
 		if rtl_present:
+			system("sudo killall -9 nc > /dev/null 2>&1")
+			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
+			system("sudo killall -9	sendiq > /dev/null 2>&1")  			
 			system("sudo nc -l 8011 | sudo sendiq -i- -s 250000 -t u8 -f " + "{:.0f}".format(tx_freq_hz) + " &") #  + " > /dev/null 2>&1 &")
 			sleep(0.5)
 			system("rtl_sdr -f " + "{:.0f}".format(rx_freq_hz) + " -s 250000 -g " + "{:.0f}".format(gain) + " - | nc localhost 8011 &")
 		else:	
+			system("sudo rpitx -i null > /dev/null 2>&1")
+			system("sudo killall -9 arecord > /dev/null 2>&1")
+			system("sudo killall -9 nc > /dev/null 2>&1")
+			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
+			system("sudo killall -9	sendiq > /dev/null 2>&1")  
+		#	system("sudo killall -9 rpitx > /dev/null 2>&1")
+			print("Resetting audio")
+			system("sudo /etc/init.d/alsa-utils stop")
+			system("sudo /etc/init.d/alsa-utils start")
+			print("Finished resetting audio")			
 			system("sudo nc -l 8011 | csdr convert_i16_f | csdr gain_ff 10000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + txr + " > /dev/null 2>&1 &")
 			sleep(0.5)
 			system("sudo arecord -D shared_mic -r48000 -fS16_LE -c1 | nc localhost 8011 &")
