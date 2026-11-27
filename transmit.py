@@ -347,8 +347,6 @@ def start_repeater(tx_freq_hz, rx_freq_hz):
 			system("sudo rpitx -i null > /dev/null 2>&1")
 			system("sudo killall -9 arecord > /dev/null 2>&1")
 			system("sudo killall -9 nc > /dev/null 2>&1")
-			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
-			system("sudo killall -9	sendiq > /dev/null 2>&1")  
 		#	system("sudo killall -9 rpitx > /dev/null 2>&1")
 			print("Resetting audio")
 			system("sudo /etc/init.d/alsa-utils stop")
@@ -365,19 +363,20 @@ def stop_repeater():
 	global txLed
 	global rtl_present
 	try:
-	#	print("No carrier detected, stopping repeater")
-		output(txLed, 0)
-		system("sudo rpitx -i null > /dev/null 2>&1")
-		system("sudo killall -9 arecord > /dev/null 2>&1")
-		system("sudo killall -9 nc > /dev/null 2>&1")
-		system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
-		system("sudo killall -9	sendiq > /dev/null 2>&1")  
-	#	system("sudo killall -9 rpitx > /dev/null 2>&1")
-		print("Resetting audio")
-		system("sudo /etc/init.d/alsa-utils stop")
-		system("sudo /etc/init.d/alsa-utils start")
-		print("Finished resetting audio")
-	#	print("Ready to detect carrier")
+		if rtl_present:
+			system("sudo killall -9 nc > /dev/null 2>&1")
+			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
+			system("sudo killall -9	sendiq > /dev/null 2>&1") 
+			print("Finished resetting RTL-SDR")
+		else:	
+			system("sudo rpitx -i null > /dev/null 2>&1")
+			system("sudo killall -9 arecord > /dev/null 2>&1")
+			system("sudo killall -9 nc > /dev/null 2>&1")
+		#	system("sudo killall -9 rpitx > /dev/null 2>&1")
+			print("Resetting audio")
+			system("sudo /etc/init.d/alsa-utils stop")
+			system("sudo /etc/init.d/alsa-utils start")
+			print("Finished resetting audio")			
 	except Exception as e:
 		print(f"An error occurred: {e}")
 		print("stop_repeater failed")
@@ -1514,14 +1513,14 @@ if __name__ == "__main__":
 				if (command_tx == True):
 					print("Transponder activated")
 					if (doppler_mode):
-						update_doppler() 
+						update_doppler("no") 
 						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 					else:
 						start_repeater(txrf * 1e6, rxf * 1e6)							
 				while True:
 						
 					if ((time.perf_counter() - start_time) > 30) and doppler_mode:
-						update_doppler()
+						update_doppler("no")
 						stop_repeater()
 						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 						start_time = time.perf_counter()
