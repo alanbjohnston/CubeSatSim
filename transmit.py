@@ -668,6 +668,7 @@ txc_pin = 7
 squelch = 6
 green = 16
 powerPin = 16
+txLed = 27
 morse_timing = 0.09 # 0.1
 two_meter_rpitx = False
 restore_txc = False
@@ -680,9 +681,7 @@ setup(27, "up")
 setup(txc_pin, "up")
 setup(green, "out")
 output(powerPin, 1)
-
 setup(txLed, "out")
-
 setup(pd, "out")
 #output(pd, 1)
 output(pd, 0)
@@ -1041,7 +1040,6 @@ if __name__ == "__main__":
 			print("Don't transmit CW ID since command_tx is False or APRS mode or change of mode")
 	
 	transmit = False
-	txLed = 27
 	if input(12) == False:
 		print("LPF present")
 		transmit = True
