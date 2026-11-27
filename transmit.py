@@ -1510,24 +1510,21 @@ if __name__ == "__main__":
 				print("Cross Band Linear Transponder Mode")
 
 				start_time = time.perf_counter()
-							
+				if (command_tx == True):
+					print("Transponder activated")
+					if (doppler_mode):
+						update_doppler() 
+						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
+					else:
+						start_repeater(txrf * 1e6, rxf * 1e6)							
 				while True:
-					if (command_tx == True):
-						print("Transponder activated")
-						if (doppler_mode):
-							update_doppler() 
-							start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
-						else:
-							start_repeater(txrf * 1e6, rxf * 1e6)
-						while (input(squelch) == False):
-							sleep(1)
-						print("No carrier detected")
 						
 					if ((time.perf_counter() - start_time) > 30) and doppler_mode:
 						update_doppler()
 						stop_repeater()
 						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 						start_time = time.perf_counter()
+					sleep(5)	
 			else:	
 			# code based on https://zr6aic.blogspot.com/2016/11/creating-2m-fm-repeater-with-raspberry.html
 				print("Cross Band Repeater Mode")
