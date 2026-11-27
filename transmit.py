@@ -362,6 +362,7 @@ def start_repeater(tx_freq_hz, rx_freq_hz):
 def stop_repeater():
 	global txLed
 	global rtl_present
+	output(txLed, 0)
 	try:
 		if rtl_present:
 			system("sudo killall -9 nc > /dev/null 2>&1")
