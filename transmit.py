@@ -316,6 +316,7 @@ def program_fm(rx, tx, rxpl_value, sq, txpl_value):
 def start_repeater(tx_freq_hz, rx_freq_hz):
 	global txLed
 	global rtl_present
+	global rtl_gain
 	try:
 		print("Starting repeater")
 
@@ -326,7 +327,7 @@ def start_repeater(tx_freq_hz, rx_freq_hz):
 				else:
 					tx_freq_hz = rx_freq_hz + 300000					
 				print("Adjusting Repeater TX frequency to avoid overlap")				
-			gain = 10
+
 		else:	
 			if abs(rx_freq_hz - 3 * tx_freq_hz) < 10000: 
 				tx_freq_hz = tx_freq_hz + 30000
@@ -342,7 +343,7 @@ def start_repeater(tx_freq_hz, rx_freq_hz):
 			system("sudo killall -9	sendiq > /dev/null 2>&1")  			
 			system("sudo nc -l 8011 | sudo sendiq -i- -s 250000 -t u8 -f " + "{:.0f}".format(tx_freq_hz) + " > /dev/null 2>&1 &")
 			sleep(0.1)
-			system("rtl_sdr -f " + "{:.0f}".format(rx_freq_hz) + " -s 250000 -g " + "{:.0f}".format(gain) + " - | nc localhost 8011 &")
+			system("rtl_sdr -f " + "{:.0f}".format(rx_freq_hz) + " -s 250000 -g " + "{:.0f}".format(rtl_gain) + " - | nc localhost 8011 &")
 		else:	
 			system("sudo rpitx -i null > /dev/null 2>&1")
 			system("sudo killall -9 arecord > /dev/null 2>&1")
@@ -1507,6 +1508,19 @@ if __name__ == "__main__":
 			if rtl_present:
 				print("Cross Band Linear Transponder Mode")
 
+				try:
+					file = open("/home/pi/CubeSatSim/rtl_gain.txt", "r")
+					string = file.read()
+					rtl_gain = int(string)
+					file.close()
+				except:
+					rtl_gain = 10
+					if (debug_mode == 1):
+						print("Can't open rtl_gain.txt file, setting to 10")
+					file.close()
+				print("rtl_gain: ")
+				print(rtl_gain)	
+				
 				start_time = time.perf_counter()
 				if (command_tx == True):
 					print("Transponder activated")
