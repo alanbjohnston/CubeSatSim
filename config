@@ -2380,13 +2380,19 @@ elif [ "$1" = "-Z" ]; then
 		read reset
 		echo
 	else
-		reset="$param2"
+		reset="y"
 	fi
 
 	if [ "$reset" = "y" ] || [ "$reset" = "yes" ]  ; then
 		sudo rm /home/pi/CubeSatSim/rtl_gain.txt > /dev/null 2>&1
-		echo "Enter gain ( integer 0 - 47)"
-		read gain
+
+		if [ -z "$param2" ] ; then
+			echo "Enter gain ( integer 0 - 47)"
+			read gain
+		else
+			gain="$param2"
+		fi
+
 		echo "Changed rtl_gain.txt. Restarting transmit."
 		echo -n $gain > /home/pi/CubeSatSim/rtl_gain.txt
 		sudo systemctl restart transmit
