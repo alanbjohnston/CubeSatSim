@@ -2389,6 +2389,7 @@ elif [ "$1" = "-Z" ]; then
 		read gain
 		echo "Changed rtl_gain.txt"
 		echo -n $gain > /home/pi/CubeSatSim/rtl_gain.txt
+		sudo systemctl restart transmit
 	else
 		echo "RTL-SDR gain not changed"
 	fi
