@@ -421,6 +421,9 @@ TXPL=${11}
 	if [[ $(lsusb | grep "RTL") ]] ; then
 	  echo "RTL-SDR detected"
 	  rtl=1
+      echo -n "RTL Gain is: "
+	  cat /home/pi/CubeSatSim/rtl_gain.txt
+	  echo
 	else
 	  echo "No RTL-SDR detected"
 	  rtl=0
@@ -2362,6 +2365,34 @@ elif [ "$1" = "-z" ]; then
 	echo "Taking camera image and copying to pacsat img directory"
 	cp /home/pi/CubeSatSim/camera.jpg /home/pi/PacSat/pacsat/img/camera.jpg
 
+elif [ "$1" = "-Z" ]; then
+
+	echo "Change the RTL-SDR gain in rtl_gain.txt"
+	echo 
+
+	if [ -z "$param2" ] ; then
+
+		echo "Current RTL-SDR gain is:"
+		cat /home/pi/CubeSatSim/rtl_gain.txt
+		echo
+	
+		echo "Do you want to change the RTL-SDR gain (y/n) "
+		read reset
+		echo
+	else
+		reset="$param2"
+	fi
+
+	if [ "$reset" = "y" ] || [ "$reset" = "yes" ]  ; then
+		sudo rm /home/pi/CubeSatSim/rtl_gain.txt > /dev/null 2>&1
+		echo "Enter gain ( integer 0 - 47)"
+		read gain
+		echo "Changed rtl_gain.txt"
+		echo -n $gain > /home/pi/CubeSatSim/rtl_gain.txt
+	else
+		echo "RTL-SDR gain not changed"
+	fi
+
 elif [ "$1" = "-h" ]; then
 
 	echo "config OPTION"
@@ -2411,6 +2442,7 @@ elif [ "$1" = "-h" ]; then
 	echo "   -V     Set the maximum CPUs"
 	echo "   -w     Show PiOS boot files"
 	echo "   -z     Take camera image for PacSat"
+	echo "   -Z     Set RTL-SDR Gain"
 
 	echo
 	exit
