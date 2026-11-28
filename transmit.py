@@ -1528,7 +1528,9 @@ if __name__ == "__main__":
 						update_doppler("no") 
 						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 					else:
-						start_repeater(txrf * 1e6, rxf * 1e6)							
+						start_repeater(txrf * 1e6, rxf * 1e6)
+				else:
+					print("Transponder not activiated - beacon off")
 				while True:
 						
 					if ((time.perf_counter() - start_time) > 30) and doppler_mode:
