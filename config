@@ -2387,7 +2387,7 @@ elif [ "$1" = "-Z" ]; then
 		sudo rm /home/pi/CubeSatSim/rtl_gain.txt > /dev/null 2>&1
 		echo "Enter gain ( integer 0 - 47)"
 		read gain
-		echo "Changed rtl_gain.txt"
+		echo "Changed rtl_gain.txt. Restarting transmit."
 		echo -n $gain > /home/pi/CubeSatSim/rtl_gain.txt
 		sudo systemctl restart transmit
 	else
