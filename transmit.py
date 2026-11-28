@@ -1515,8 +1515,11 @@ if __name__ == "__main__":
 					file.close()
 				except:
 					rtl_gain = 10
-					if (debug_mode == 1):
-						print("Can't open rtl_gain.txt file, setting to 10")
+	#				if (debug_mode == 1):
+					print("Can't open rtl_gain.txt file, setting to 10")
+					file = open("/home/pi/CubeSatSim/rtl_gain.txt", "w")
+					rtl_string = str(rtl_gain)
+					file.write(rtl_string)
 					file.close()
 				print("rtl_gain: ")
 				print(rtl_gain)	
