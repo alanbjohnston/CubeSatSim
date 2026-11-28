@@ -579,7 +579,15 @@ actions:
     icon: logs
     onclick: execution-dialog
     timeout: 30
-    
+
+  - title: "Set RTL-SDR Gain" 
+    icon: "&#9881;" # gear
+    shell: /home/pi/CubeSatSim/config -Z {{ rtl_sdr_gain }}
+    onclick: execution-dialog
+    timeout: 10
+    arguments:
+      - name: rtl_sdr_gain 
+        type: ascii_sentence
     
 dashboards:
   - title: CubeSatSim Dashboard
@@ -635,6 +643,7 @@ dashboards:
           - title: "Show All Commands"
           - title: "General CubeSatSim Config"
           - title: "Take Camera Photo for PacSat"
+          - title: "Set RTL-SDR Gain" 
           
       - title: Logs
         contents:
