@@ -338,8 +338,8 @@ def start_repeater(tx_freq_hz, rx_freq_hz):
 		print(txr)
 
 		if rtl_present:
-##			system("sudo killall -9 nc > /dev/null 2>&1")
-##			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
+			system("sudo killall -9 nc > /dev/null 2>&1")
+			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
 #			system("sudo killall -9	sendiq > /dev/null 2>&1")  		# don't killall as it eventually crashes	
 			system("sudo nc -l 8011 | sudo sendiq -i- -s 250000 -t u8 -f " + "{:.0f}".format(tx_freq_hz) + " > /dev/null 2>&1 &")
 			sleep(0.1)
