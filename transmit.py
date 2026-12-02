@@ -1189,9 +1189,11 @@ if __name__ == "__main__":
 		#								output (pd, 0)
 									else:
 										if (debug_mode == 1):
-											system("cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3")
+#											system("cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3")
+											system("sudo pinfm --audio /home/pi/CubeSatSim/morse.wav --freq " + tx + "e6")
 										else:
-											system("cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")		
+											system("sudo pinfm --audio /home/pi/CubeSatSim/morse.wav --freq " + tx + "e6")
+#											system("cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")		
 									output(txLed, 0)
 									
 	#						command_control_check()
