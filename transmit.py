@@ -1514,9 +1514,7 @@ if __name__ == "__main__":
 			
 			if (command_tx == True):
 #				system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 &")
-##				system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo sendiq -i /dev/stdin -f " + tx + "e6 -t float &")
-###				system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 &")
-				system("sudo nc -l 8011 | csdr convert_i16_f | csdr gain_ff 0.5 | csdr fmmod_fc | sudo sendiq -i /dev/stdin -s 48000 -f " + tx + "e6 -t float &")				
+				system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 0.5 | csdr fmmod_fc | sudo sendiq -i /dev/stdin -s 48000 -f " + tx + "e6 -t float &")				
 			print("Turning LED on/off and listening for carrier")
 			while 1:
 				output(txLed, 0)
