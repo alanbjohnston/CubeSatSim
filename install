@@ -207,6 +207,27 @@ if [[ $(grep 'bullseye' /etc/os-release) ]]; then
 	      sudo cp ttyd.armhf $FILE
 	  fi
 
+	if [ ! -d "/home/pi/rpitx" ]; then
+	
+		sudo apt-get install -y libraspberrypi-dev
+		cd
+		git clone https://github.com/alanbjohnston/rpitx.git
+		cd rpitx
+		./install.sh
+		cd
+	else
+	
+		if [[ $(grep 'SYNCWITHPWM'  /home/pi/rpitx/src/librpitx/src/fskburst.h) ]]; then
+		    echo "rpitx library already updated"
+		else
+		    echo "updating rpitx"
+		    cd  /home/pi/rpitx
+		    git pull
+		    ./update.sh
+		    cd
+		fi
+	fi
+
   fi
 
 if [[ $(grep 'bookworm' /etc/os-release) ]]; then
@@ -334,6 +355,27 @@ if [[ $(grep 'bookworm' /etc/os-release) ]]; then
 		sudo systemctl restart systemd-journal-flush.service
 		sudo sed -i 's/Storage=volatile/Storage=persistent/g' /etc/systemd/journald.conf
 #	  fi
+
+	if [ ! -d "/home/pi/rpitx" ]; then
+	
+		sudo apt-get install -y libraspberrypi-dev
+		cd
+		git clone https://github.com/alanbjohnston/rpitx.git
+		cd rpitx
+		./install.sh
+		cd
+	else
+	
+		if [[ $(grep 'SYNCWITHPWM'  /home/pi/rpitx/src/librpitx/src/fskburst.h) ]]; then
+		    echo "rpitx library already updated"
+		else
+		    echo "updating rpitx"
+		    cd  /home/pi/rpitx
+		    git pull
+		    ./update.sh
+		    cd
+		fi
+	fi
 
 elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 
@@ -472,6 +514,17 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		sudo systemctl restart systemd-journal-flush.service
 		sudo sed -i 's/Storage=volatile/Storage=persistent/g' /etc/systemd/journald.conf
 #	  fi
+
+	if [ ! -d "/home/pi/rpitx-ui" ]; then
+		sudo usermod -aG sudo pi
+		git clone https://github.com/IgrikXD/rpitx-ui
+		cd rpitx-ui
+		echo "chaning to cmake -j 1 so that Pi Zero 2 doesn't run out of RAM"
+		sudo sed -i 's/cmake -B/cmake -j 1 -B/g' install.sh
+		sudo sed -i 's/cmake --build/cmake -j 1 --build/g' install.sh
+		./install.sh		
+		cd
+	fi
 
 fi
 
@@ -808,27 +861,6 @@ if [ ! -d "/home/pi/PiSSTVpp" ]; then
   cd PiSSTVpp
   make pisstvpp
 
-fi
-
-if [ ! -d "/home/pi/rpitx" ]; then
-
-	sudo apt-get install -y libraspberrypi-dev
-	cd
-	git clone https://github.com/alanbjohnston/rpitx.git
-	cd rpitx
-	./install.sh
-	cd
-else
-
-	if [[ $(grep 'SYNCWITHPWM'  /home/pi/rpitx/src/librpitx/src/fskburst.h) ]]; then
-	    echo "rpitx library already updated"
-	else
-	    echo "updating rpitx"
-	    cd  /home/pi/rpitx
-	    git pull
-	    ./update.sh
-	    cd
-	fi
 fi
 
 FILE=/etc/systemd/system/cubesatsim.service
