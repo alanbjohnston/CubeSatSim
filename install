@@ -508,9 +508,9 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		cd
 		git clone https://github.com/IgrikXD/rpitx-ui
 		cd rpitx-ui
-		echo "chaning to cmake -j 1 so that Pi Zero 2 doesn't run out of RAM"
-		sudo sed -i 's/cmake -B/cmake -j 1 -B/g' install.sh
-		sudo sed -i 's/cmake --build/cmake -j 1 --build/g' install.sh
+#		echo "chaning to cmake -j 1 so that Pi Zero 2 doesn't run out of RAM"
+##		sudo sed -i 's/cmake -B/cmake -j 1 -B/g' install.sh
+#		sudo sed -i 's/cmake --build/cmake -j 1 --build/g' install.sh
 		./install.sh		
 		cd
 	fi
