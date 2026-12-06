@@ -380,18 +380,6 @@ if [[ $(grep 'bookworm' /etc/os-release) ]]; then
 elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 
 	echo "Trixie detected, installation continuing."
-	echo "Your Pi OS version is not Bookworm or Bullseye."
-	echo "Trixie is experimental, so not everything will work."
-	echo "See the README.md for how to install using Bookworm."
-	echo
-
-	echo "Are you sure you want to continue the installation (y/n)?"
-	
-	read -r ANS
-	
-	if [ "$ANS" = "n" ]; then	
-	    exit 1
-	fi
 
 	sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.0
 	
