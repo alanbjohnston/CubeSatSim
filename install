@@ -505,6 +505,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 
 	if [ ! -d "/home/pi/rpitx-ui" ]; then
 		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/010_sudo-group-nopasswd
+		cd
 		git clone https://github.com/IgrikXD/rpitx-ui
 		cd rpitx-ui
 		echo "chaning to cmake -j 1 so that Pi Zero 2 doesn't run out of RAM"
