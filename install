@@ -504,7 +504,10 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 #	  fi
 
 	if [ ! -d "/home/pi/rpitx-ui" ]; then
+		echo "setting sudo NOPASSWD"
 		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/010_sudo-group-nopasswd
+		echo "setting Cmake paralle level to 1 so Pi Zero 2 doesn't run out of RAM"
+		export CMAKE_BUILD_PARALLEL_LEVEL=1
 		cd
 		git clone https://github.com/IgrikXD/rpitx-ui
 		cd rpitx-ui
