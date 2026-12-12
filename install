@@ -504,13 +504,29 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 #	  fi
 
 	if [ ! -d "/home/pi/rpitx-ui" ]; then
-		echo "setting sudo NOPASSWD"
-		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/010_sudo-group-nopasswd
+
+		FILE=/etc/sudoers.d/010_sudo-group-nopasswd
+		if [[ $(grep "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" $FILE) ]]; then
+			echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL already in $FILE"; 
+		else
+			echo "adding %sudo ALL=(ALL:ALL) NOPASSWD: ALL to $FILE";
+			echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/010_sudo-group-nopasswd
+		fi
+
+#		echo "setting sudo NOPASSWD"
+#		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/010_sudo-group-nopasswd
 		cd
 		git clone https://github.com/IgrikXD/rpitx-ui
 		cd rpitx-ui
-		echo "changing to cmake --parallel 1 so that Pi Zero 2 doesn't run out of memory"
-		sudo sed -i 's/--parallel "${BUILD_JOBS}"/--parallel 1/g' install.sh
+
+		echo "don't compile dvb to avoid out of memory crash"
+		sudo sed -i 's/add_subdirectory(pidvb)/#add_subdirectory(pidvb)/g' src/CMakeLists.txt  
+
+		echo "don't prompt for reboot at end of install.sh"
+		sudo sed -i 's/if \[ -e "\${REBOOT_REQUIRED_FLAG}" ]; then/if false; then/g' install.sh
+
+#		echo "changing to cmake --parallel 1 so that Pi Zero 2 doesn't run out of memory"
+#		sudo sed -i 's/--parallel "${BUILD_JOBS}"/--parallel 1/g' install.sh
 		./install.sh		
 		cd
 	fi
