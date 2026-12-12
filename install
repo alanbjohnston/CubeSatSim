@@ -438,7 +438,6 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
 				echo "Enaling GUI after next reboot!"
 				sudo raspi-config nonint do_boot_behaviour B4
-				sudo reboot now
 			else
 				echo "You can enable the GUI anytime using the sudo raspi-config command."
 				exit
