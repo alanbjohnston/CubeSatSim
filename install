@@ -514,7 +514,8 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 	if [ ! -d "/home/pi/rpitx-ui" ]; then
 		
 		if [ $(systemctl get-default | grep graphical) ]; then
-		
+
+			echo
 			echo "Graphical User Interface is running!"
 			echo 
 			echo "Do you want to reboot and switch GUI off you can compile rpitx-ui"
@@ -525,6 +526,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 				echo "Rebooting!  You will need to rerun the install command to continue the installation"
 				sudo raspi-config nonint do_boot_behaviour B2
 				sudo reboot now
+				sleep 10
 			else
 				echo "You can compile rpitx-ui next time you turn the GUI off."
 				exit
