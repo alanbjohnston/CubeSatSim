@@ -525,8 +525,8 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		echo "don't prompt for reboot at end of install.sh"
 		sudo sed -i 's/if \[ -e "\${REBOOT_REQUIRED_FLAG}" ]; then/if false; then/g' install.sh
 
-#		echo "changing to cmake --parallel 1 so that Pi Zero 2 doesn't run out of memory"
-#		sudo sed -i 's/--parallel "${BUILD_JOBS}"/--parallel 1/g' install.sh
+		echo "changing to cmake --parallel 1 so that Pi Zero 2 doesn't run out of memory"
+		sudo sed -i 's/--parallel "${BUILD_JOBS}"/--parallel 1/g' install.sh
 		./install.sh		
 		cd
 	fi
