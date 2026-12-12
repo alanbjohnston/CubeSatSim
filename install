@@ -381,6 +381,72 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 
 	echo "Trixie detected, installation continuing."
 
+	FILE=/etc/sudoers.d/010_sudo-group-nopasswd
+	if [[ $(grep "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" $FILE) ]]; then
+		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL already in $FILE"; 
+	else
+		echo "adding %sudo ALL=(ALL:ALL) NOPASSWD: ALL to $FILE";
+		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/010_sudo-group-nopasswd
+	fi
+
+	if [ ! -d "/home/pi/rpitx-ui" ]; then
+		
+		if [ $(systemctl get-default | grep graphical) ]; then
+
+			echo
+			echo "Graphical User Interface is running!"
+			echo 
+			echo "Do you want to reboot and switch GUI off you can compile rpitx-ui"
+			echo "It will be re-enabled after compilation is complete"
+			read answer
+		
+			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
+				echo "Rebooting!  You will need to rerun the install command to continue the installation"
+				sudo raspi-config nonint do_boot_behaviour B2
+				sudo reboot now
+				sleep 10
+			else
+				echo "You can compile rpitx-ui next time you turn the GUI off."
+				exit
+			fi
+		fi
+
+		cd
+		git clone https://github.com/IgrikXD/rpitx-ui
+		cd rpitx-ui
+
+#		echo "don't compile dvb to avoid out of memory crash"
+#		sudo sed -i 's/add_subdirectory(pidvb)/#add_subdirectory(pidvb)/g' src/CMakeLists.txt  
+
+		echo "don't prompt for reboot at end of install.sh"
+		sudo sed -i 's/if \[ -e "\${REBOOT_REQUIRED_FLAG}" ]; then/if false; then/g' install.sh
+
+#		echo "changing to cmake --parallel 1 so that Pi Zero 2 doesn't run out of memory"
+#		sudo sed -i 's/--parallel "${BUILD_JOBS}"/--parallel 1/g' install.sh
+
+		./install.sh		
+		cd
+	else
+
+		if [ ! $(systemctl get-default | grep graphical) ]; then
+		
+			echo "Graphical User Interface not running!"
+			echo 
+			echo "Do you want to switch to GUI on your next reboot?"
+			read answer
+		
+			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
+				echo "Enaling GUI after next reboot!"
+				sudo raspi-config nonint do_boot_behaviour B4
+				sudo reboot now
+			else
+				echo "You can enable the GUI anytime using the sudo raspi-config command."
+				exit
+			fi
+		fi
+
+	fi
+
 	sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.0
 	
 	sudo cp /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.0
@@ -503,71 +569,6 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		sudo sed -i 's/Storage=volatile/Storage=persistent/g' /etc/systemd/journald.conf
 #	  fi
 
-	FILE=/etc/sudoers.d/010_sudo-group-nopasswd
-	if [[ $(grep "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" $FILE) ]]; then
-		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL already in $FILE"; 
-	else
-		echo "adding %sudo ALL=(ALL:ALL) NOPASSWD: ALL to $FILE";
-		echo "%sudo ALL=(ALL:ALL) NOPASSWD: ALL" | sudo tee -a /etc/sudoers.d/010_sudo-group-nopasswd
-	fi
-
-	if [ ! -d "/home/pi/rpitx-ui" ]; then
-		
-		if [ $(systemctl get-default | grep graphical) ]; then
-
-			echo
-			echo "Graphical User Interface is running!"
-			echo 
-			echo "Do you want to reboot and switch GUI off you can compile rpitx-ui"
-			echo "It will be re-enabled after compilation is complete"
-			read answer
-		
-			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
-				echo "Rebooting!  You will need to rerun the install command to continue the installation"
-				sudo raspi-config nonint do_boot_behaviour B2
-				sudo reboot now
-				sleep 10
-			else
-				echo "You can compile rpitx-ui next time you turn the GUI off."
-				exit
-			fi
-		fi
-
-		cd
-		git clone https://github.com/IgrikXD/rpitx-ui
-		cd rpitx-ui
-
-#		echo "don't compile dvb to avoid out of memory crash"
-#		sudo sed -i 's/add_subdirectory(pidvb)/#add_subdirectory(pidvb)/g' src/CMakeLists.txt  
-
-		echo "don't prompt for reboot at end of install.sh"
-		sudo sed -i 's/if \[ -e "\${REBOOT_REQUIRED_FLAG}" ]; then/if false; then/g' install.sh
-
-#		echo "changing to cmake --parallel 1 so that Pi Zero 2 doesn't run out of memory"
-#		sudo sed -i 's/--parallel "${BUILD_JOBS}"/--parallel 1/g' install.sh
-
-		./install.sh		
-		cd
-	else
-
-		if [ ! $(systemctl get-default | grep graphical) ]; then
-		
-			echo "Graphical User Interface not running!"
-			echo 
-			echo "Do you want to switch to GUI on your next reboot?"
-			read answer
-		
-			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
-				echo "Enaling GUI after next reboot!"
-				sudo raspi-config nonint do_boot_behaviour B4
-				sudo reboot now
-			else
-				echo "You can enable the GUI anytime using the sudo raspi-config command."
-				exit
-			fi
-		fi
-
-	fi
 fi
 
 /home/pi/CubeSatSim/config -V 2  # set maxcpus to 2
