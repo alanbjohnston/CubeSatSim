@@ -898,7 +898,15 @@ if __name__ == "__main__":
 			else:
 				no_doppler_rx = False
 		else:
-			no_doppler_rx = False			
+			no_doppler_rx = False	
+		if len(config) > 15:
+			if config[15] == 'yes' or config[15] == 'y':		
+				transponder = True
+				print("Transponder setting is ON")
+			else:
+				transponder = False
+		else:
+			transponder = False				
 		print(config)
 		print
 #		print(callsign)
@@ -1515,6 +1523,9 @@ if __name__ == "__main__":
 				rtl_present = "RTL" in e.stdout.strip()
 				print(f"Output of the command (stdout): {e.stdout}")
 				print(f"Error output of the command (stderr): {e.stderr}")
+
+			if not transponder:	# deactivate transponder mode if not set in sim.cfg
+				rtl_present = False
 					
 			if rtl_present:
 				print("Cross Band Linear Transponder Mode")
