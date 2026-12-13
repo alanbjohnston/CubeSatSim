@@ -836,7 +836,7 @@ if (doppler_mode == 'sim'):
       index = index % 661		
       print(f"relative time: {relative_time:.1f} seconds after start is AOS index: {index}")
       table_row = doppler_table[index]
-	  if no_doppler_rx:	
+      if no_doppler_rx:	
         rx_doppler_shift_hz = 0	  
           else:	  
       	rx_doppler_shift_hz = table_row["doppler_434_khz"] # * 1000
