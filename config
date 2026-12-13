@@ -2473,7 +2473,7 @@ elif [ "$1" = "-Y" ]; then
 		if [ "${16}" = "yes" ] || [ "${16}" = "y" ]; then
 			echo "Transponder is ON"
 		else
-			echo Transponder is OFF"
+			echo "Transponder is OFF"
 		fi
 		
 		echo
