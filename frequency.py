@@ -838,7 +838,7 @@ if (doppler_mode == 'sim'):
       table_row = doppler_table[index]
       if no_doppler_rx:	
         rx_doppler_shift_hz = 0	  
-          else:	  
+      else:	  
       	rx_doppler_shift_hz = table_row["doppler_434_khz"] # * 1000
       if (mode == 'e'):
         tx_doppler_shift_hz = table_row["doppler_144_khz"] # * 1000
