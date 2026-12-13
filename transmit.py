@@ -383,7 +383,7 @@ def stop_repeater():
 		print(f"An error occurred: {e}")
 		print("stop_repeater failed")
 
-def update_doppler(fm="yes"):
+def update_doppler(fm="yes", doppler_rx="yes"):
 
 	try:
 		global start_time
@@ -467,7 +467,10 @@ def update_doppler(fm="yes"):
 				tx_doppler_shift = tx_frequency - tx_center
 				rx_doppler_shift = -1 * (rx_center/tx_center) * tx_doppler_shift
 				new_tx_frequency = tx_frequency
-				new_rx_frequency = rx_center + rx_doppler_shift
+				if doppler_rx:
+					new_rx_frequency = rx_center + rx_doppler_shift
+				else:
+					new_rx_frequency = rx_center 
 				print("Calculating RX frequency using offset from TX frequency!")
 ##				print(f"Tx Doppler Shift: {tx_doppler_shift:.0f}  Frequency: {new_tx_frequency:.0f}")
 ##				print(f"Rx Doppler Shift: {rx_doppler_shift:.0f}  Frequency: {new_rx_frequency:.0f}")
