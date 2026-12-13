@@ -888,6 +888,14 @@ if __name__ == "__main__":
 #				system("sudo systemctl stop rigctld")
 		else:
 			system("sudo systemctl stop rigctld")
+		if len(config) > 14:
+			if config[14] == 'yes' or config[14] == 'y':		
+				no_doppler_rx = True
+				print("RX Doppler is OFF")
+			else:
+				no_doppler_rx = False
+		else:
+			no_doppler_rx = False			
 		print(config)
 		print
 #		print(callsign)
@@ -1528,7 +1536,10 @@ if __name__ == "__main__":
 				if (command_tx == True):
 					print("Transponder activated")
 					if (doppler_mode):
-						update_doppler("no") 
+						if no_doppler_rx:
+							update_doppler("no", "no")
+						else:
+							update_doppler("no", "yes")
 						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 					else:
 						start_repeater(txrf * 1e6, rxf * 1e6)
@@ -1537,7 +1548,10 @@ if __name__ == "__main__":
 				while True:
 						
 					if ((time.perf_counter() - start_time) > 30) and doppler_mode:
-						update_doppler("no")
+						if no_doppler_rx:
+							update_doppler("no", "no")
+						else:
+							update_doppler("no", "yes")
 						stop_repeater()
 						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 						start_time = time.perf_counter()
@@ -1567,7 +1581,10 @@ if __name__ == "__main__":
 					if (input(squelch) == False) and (command_tx == True):
 						print("Carrier detected")
 						if (doppler_mode):
-							update_doppler() 
+							if no_doppler_rx:
+								update_doppler("yes", "no")
+							else:
+								update_doppler("yes", "yes")
 							start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 						else:
 							start_repeater(txrf * 1e6, rxf * 1e6)
@@ -1576,7 +1593,10 @@ if __name__ == "__main__":
 						print("No carrier detected")
 						stop_repeater()
 					if ((time.perf_counter() - start_time) > 10) and doppler_mode:
-						update_doppler()
+						if no_doppler_rx:
+							update_doppler("yes", "no")
+						else:
+							update_doppler("yes", "yes")
 						start_time = time.perf_counter()
 		else:
 			print("FSK") 
