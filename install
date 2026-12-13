@@ -396,7 +396,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 			echo
 			echo "Graphical User Interface is running!"
 			echo 
-			echo "Do you want to reboot and switch GUI off so you can compile rpitx-ui?"
+			echo "Do you want to reboot and switch GUI off so you can compile rpitx-ui (y/n)?"
 			echo "GUI can be re-enabled after compilation is complete."
 			read answer
 		
