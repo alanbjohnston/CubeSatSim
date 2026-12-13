@@ -437,6 +437,12 @@ TXPL=${11}
 	  rtl=0
 	fi
 
+	if [ "${16}" = "yes" ] || [ "${16}" = "y" ]; then
+		echo "Transponder mode is ON"
+	else
+		echo "Transponder mode is OFF"
+	fi
+
 #if [[ $(grep '11.' /etc/debian_version) ]]; then
 if [[ $(grep 'bullseye' /etc/os-release) ]]; then
 	echo "Pi OS is Bullseye (Debian 11)"
@@ -451,7 +457,7 @@ fi
 	echo -e "Current sim.cfg configuration file:"	
 #	echo
 	
-#	echo $1 $2 $3 $4 $5 $SQUELCH $7 $8 $HAB $RXPL $TXPL ${12} ${13} ${14} ${15}
+#	echo $1 $2 $3 $4 $5 $SQUELCH $7 $8 $HAB $RXPL $TXPL ${12} ${13} ${14} ${15} ${16}
 	cat /home/pi/CubeSatSim/sim.cfg
 	echo
 	
@@ -617,8 +623,8 @@ elif [ "$1" = "-t" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $sim $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
-	echo $1 $2 $3 $4 $sim $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $sim $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
+	echo $1 $2 $3 $4 $sim $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	echo
 
 	restart=1
@@ -640,7 +646,7 @@ elif [ "$1" = "-c" ]; then
 	echo "Current value of CALLSIGN is"	 $oldcallsign
 	echo
 	
-#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15}
+#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15} ${16}
 
 	if [ -z "$param2" ] ; then
 
@@ -660,8 +666,8 @@ elif [ "$1" = "-c" ]; then
 		restart=1
 		echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 
-		echo $callsign $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
-		echo $callsign $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+		echo $callsign $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
+		echo $callsign $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	fi
 	
 elif [ "$1" = "-r" ]; then
@@ -679,7 +685,7 @@ elif [ "$1" = "-r" ]; then
 	echo "Current value of Reset Count is"	$2
 	echo
 	
-#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
+#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
 
 	if [ -z "$param2" ] ; then
 		echo "Return keeps current value."
@@ -704,8 +710,8 @@ elif [ "$1" = "-r" ]; then
 
 		echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 
-		echo $1 $resets $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
-		echo $1 $resets $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+		echo $1 $resets $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
+		echo $1 $resets $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	fi	
 
 	if [ "$norestart" = "1" ]; then
@@ -731,7 +737,7 @@ elif [ "$1" = "-l" ]; then
 	echo "Current value of latitude is"	$3
 	echo
 	
-#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
+#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
 
 	if [ -z "$param2" ] ; then
 
@@ -789,8 +795,8 @@ elif [ "$1" = "-l" ]; then
 	fi 
 
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
-	echo $1 $2 $lat $long $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
-	echo $1 $2 $lat $long $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $lat $long $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
+	echo $1 $2 $lat $long $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	
 	if [ "$norestart" = "1" ]; then
 		echo 
@@ -1159,8 +1165,8 @@ elif [ "$1" = "-q" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $5 $sq $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
-	echo $1 $2 $3 $4 $4 $sq $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $sq $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
+	echo $1 $2 $3 $4 $4 $sq $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	echo
 	echo "Restarting CubeSatSim with new configuration file"
 ##	echo
@@ -1193,7 +1199,7 @@ elif [ "$1" = "-P" ]; then
 		echo "Current value of TX PL is" ${11}	
 		echo
 		
-	#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
+	#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
 	
 		echo -e "Enter RX PL value integer 0: None, 01-38： CTCSS （analog, 39-121：CDCSS （digital）"
 	
@@ -1260,8 +1266,8 @@ elif [ "$1" = "-P" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 $rxpl $txpl ${12} ${13} ${14} ${15}
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 $rxpl $txpl ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 $rxpl $txpl ${12} ${13} ${14} ${15} ${16}
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 $rxpl $txpl ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	echo
 ##	echo "Rebooting CubeSatSim with new configuration file"
 ##	echo
@@ -1284,7 +1290,7 @@ elif [ "$1" = "-F" ]; then
 		echo "Current value of TX frequency is" $7 "MHz"	
 		echo
 	
-	#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15}
+	#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
 
 		echo "Return keeps current value."
 	
@@ -1322,8 +1328,8 @@ elif [ "$1" = "-F" ]; then
 
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 
-	echo $1 $2 $3 $4 $5 $6 $tx $rx $9 ${10} ${11} ${12} ${13} ${14} ${15}
-	echo $1 $2 $3 $4 $5 $6 $tx $rx $9 ${10} ${11} ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $6 $tx $rx $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16}
+	echo $1 $2 $3 $4 $5 $6 $tx $rx $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 
 	rxf=$(echo "$rx * 1000000" | bc)
 	txf=$(echo "$tx * 1000000" | bc)
@@ -1398,7 +1404,7 @@ elif [ "$1" = "-H" ]; then
 		
 		echo
 		
-	#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} 
+	#	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} 
 	
 		echo "Do you want Balloon mode ON (y/n) "
 		read hab
@@ -1417,8 +1423,8 @@ elif [ "$1" = "-H" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $hab ${10} ${11} ${12} ${13} ${14} ${15}
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $hab ${10} ${11} ${12} ${13} ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $hab ${10} ${11} ${12} ${13} ${14} ${15} ${16}
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $hab ${10} ${11} ${12} ${13} ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	echo
 ##	echo "Rebooting CubeSatSim with new configuration file"
 ##	echo
@@ -1940,7 +1946,7 @@ elif [ "$1" = "-U" ]; then
 		
 		echo
 		
-	#	$1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15}
+	#	$1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15} ${16}
 	
 		echo "Do you want Random Simulated Failure ON (y/n) "
 		read sim
@@ -1995,8 +2001,8 @@ elif [ "$1" = "-U" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} $sim $time ${14} ${15}
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} $sim $time ${14} ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} $sim $time ${14} ${15} ${16}
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} $sim $time ${14} ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	echo
 
 	if [ "${12}" != "$sim" ] || [ "${13}" != "$time" ] ; then
@@ -2244,8 +2250,8 @@ elif [ "$1" = "-K" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} $doppler ${15}
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} $doppler ${15} > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} $doppler ${15} ${16}
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} $doppler ${15} ${16} > /home/pi/CubeSatSim/sim.cfg
 	echo
 
 	value=`cat /home/pi/CubeSatSim/.mode`	
@@ -2427,9 +2433,9 @@ elif [ "$1" = "-y" ]; then
 		
 		echo
 		
-	#	$1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15}
+	#	$1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15} ${16}
 
-		echo "Do you want RX Doppler OFF (y/n) "
+		echo "Do you want RX Doppler OFF (y/n)?"
 		read sim
 		echo
 	else
@@ -2447,8 +2453,53 @@ elif [ "$1" = "-y" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim
-	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim ${16}
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim ${16} > /home/pi/CubeSatSim/sim.cfg
+	echo
+
+	restart=1
+
+elif [ "$1" = "-Y" ]; then
+
+	echo "Setting the Transponder mode for the Repeater"
+	echo
+	
+	value=`cat /home/pi/CubeSatSim/sim.cfg`
+	echo "$value" > /dev/null
+	set -- $value
+
+	if [ -z "$param2" ] ; then
+
+		if [ "${16}" = "yes" ] || [ "${16}" = "y" ]; then
+			echo "Transponder is ON"
+		else
+			echo Transponder is OFF"
+		fi
+		
+		echo
+		
+	#	$1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15} ${16}
+
+		echo "Do you want the Repeater mode Transponder ON (y/n)?"
+		read sim
+		echo
+	else
+		sim="$param2"
+	fi
+		
+	if [ "$sim" = "y" ] || [ "$sim" = "yes" ]  ; then
+		sim="yes"
+		echo "Transponder is ON"
+	else
+		sim="no"
+		echo "Transponder is OFF"
+	fi
+
+#	echo
+	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
+#	echo
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} $sim
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} $sim > /home/pi/CubeSatSim/sim.cfg
 	echo
 
 	restart=1
@@ -2504,6 +2555,7 @@ elif [ "$1" = "-h" ]; then
 	echo "   -z     Take camera image for PacSat"
 	echo "   -Z     Set RTL-SDR Gain"
 	echo "   -y     Setting the RX Doppler setting"
+	echo "   -Y     Setting the Transponder mode"
 
 	echo
 	exit
