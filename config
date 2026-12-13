@@ -2429,7 +2429,7 @@ elif [ "$1" = "-y" ]; then
 		
 	#	$1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${12} ${13} ${14} ${15}
 
-		echo "Do you want RX Doppler ON (y/n) "
+		echo "Do you want RX Doppler OFF (y/n) "
 		read sim
 		echo
 	else
@@ -2447,8 +2447,8 @@ elif [ "$1" = "-y" ]; then
 #	echo
 	echo -e "\nCubeSatSim configuration sim.cfg file updated to: \n"
 #	echo
-	echo $1 $2 $3 $4 $sim $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim
-	echo $1 $2 $3 $4 $sim $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim > /home/pi/CubeSatSim/sim.cfg
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim
+	echo $1 $2 $3 $4 $5 $6 $7 $8 $9 ${10} ${11} ${12} ${13} ${14} $sim > /home/pi/CubeSatSim/sim.cfg
 	echo
 
 	restart=1
