@@ -173,6 +173,7 @@ char fail_yes[10];
 int fail_time = 60;
 char doppler_mode[10];
 char doppler_rx_no[10];
+char transponder[10];
 int squelch = 3; // default squelch
 char rx[12], tx[12];
 int tx_pl = 0;
