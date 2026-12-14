@@ -588,6 +588,30 @@ actions:
     arguments:
       - name: rtl_sdr_gain 
         type: ascii_sentence
+
+  - title: "Repeater Mode Transponder ON"
+    shell: /home/pi/CubeSatSim/config -Y yes
+    icon: "&#128994;" # green ball
+    onclick: execution-dialog
+    timeout: 10
+
+  - title: "Repeater Mode Transponder OFF"
+    shell: /home/pi/CubeSatSim/config -Y no
+    icon: "&#10060;" # red X
+    onclick: execution-dialog
+    timeout: 10    
+
+  - title: "RX Doppler setting is ON"
+    shell: /home/pi/CubeSatSim/config -y no
+    icon: "&#128994;" # green ball
+    onclick: execution-dialog
+    timeout: 10
+
+  - title: "RX Doppler setting is OFF"
+    shell: /home/pi/CubeSatSim/config -y yes
+    icon: "&#10060;" # red X
+    onclick: execution-dialog
+    timeout: 10                
     
 dashboards:
   - title: CubeSatSim Dashboard
@@ -644,6 +668,10 @@ dashboards:
           - title: "General CubeSatSim Config"
           - title: "Take Camera Photo for PacSat"
           - title: "Set RTL-SDR Gain" 
+          - title: "RX Doppler setting is ON"
+          - title: "RX Doppler setting is OFF"
+          - title: "Repeater Mode Transponder ON"
+          - title: "Repeater Mode Transponder OFF"          
           
       - title: Logs
         contents:
