@@ -612,7 +612,7 @@ def transmit_carrier(duration):
 	global txLed
 	try:
 		update_doppler("no")
-		command = "timeout -k 0.5 " + str(duration) + " sudo tune -f " + str(tx_doppler_freq_hz) + " > /dev/null 2>&1" # 434.9e6
+		command = "timeout -k 0.5 " + str(duration) + " sudo pitune --freq " + str(tx_doppler_freq_hz) + " > /dev/null 2>&1" # 434.9e6
 		start = "sudo tune -f " + str(tx_doppler_freq_hz) + " &" # + " & > /dev/null 2>&1" # 434.9e6
 		stop = "sudo rpitx -f 434.9e6 &"
 	#	killrpitx = "sudo killall -9 rpitx &"
