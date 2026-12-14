@@ -43,7 +43,7 @@ int main(int argc, char * argv[]) {
 
 //  char * cfg_buf[100];
 
-  fscanf(config_file, "%s %d %f %f %s %d %s %s %s %d %d %s %d %s %s %s %s", 
+  fscanf(config_file, "%s %d %f %f %s %d %s %s %s %d %d %s %d %s %s %s", 
 	  call, &reset_count, &lat_file, &long_file, sim_yes, &squelch, tx, rx, hab_yes, &rx_pl, &tx_pl, fail_yes, &fail_time, doppler_mode, doppler_rx_no, transponder);
   fclose(config_file);
   fprintf(stderr,"Config file /home/pi/CubeSatSim/sim.cfg contains %s %d %f %f %s %d %s %s %s %d %d %s %d %s %s %s\n", 
