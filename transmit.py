@@ -716,7 +716,7 @@ if __name__ == "__main__":
 		f = open("/home/pi/CubeSatSim/pi_zero2", "r")
 		f.close()
 		print("Pi Zero 2 detected!")
-		uptime_time = 30  # 30 second boot time if Pi Zero 2
+		uptime_time = 40  # 30 second boot time if Pi Zero 2
 	except:
 		print("Pi Zero 2 not detected")
 
