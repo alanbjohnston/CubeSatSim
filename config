@@ -1640,7 +1640,7 @@ elif [ "$1" = "-g" ]; then
 
 		/home/pi/CubeSatSim/config -L 75
 
-		echo "AMSAT 0 0 0 no 3 434.9 435 no 0 0 no 60 no no" > /home/pi/CubeSatSim/sim.cfg
+		echo "AMSAT 0 0 0 no 3 434.9 435 no 0 0 no 60 no no no" > /home/pi/CubeSatSim/sim.cfg
 
 		echo "434900000 435000000" > /home/pi/CubeSatSim/frequency.txt
 	
