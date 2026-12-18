@@ -877,7 +877,7 @@ else
   FLAG=1
 fi
 
-sudo alsactl init 
+sudo alsactl init &>/dev/null
 sleep 5
 echo "Turn Command and Control on and off to activate MicVolume"
 touch /home/pi/CubeSatSim/command_control
