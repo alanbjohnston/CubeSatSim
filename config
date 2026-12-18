@@ -1596,7 +1596,7 @@ elif [ "$1" = "-L" ]; then
 			echo "/etc/asound.conf has been updated to:"
 			cat /etc/asound.conf
 			echo "reinitializing alsa"
-			sudo alsactl init 
+			sudo alsactl init  > /dev/null 2>&1
 		fi
 	fi
 
