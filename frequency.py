@@ -701,7 +701,7 @@ iss_doppler_passes = {
 	]			
 }
 
-print("CubeSatSim v2.3 frequency.py starting...")
+print("CubeSatSim v2.2 frequency.py starting...")
 try:	
 	tx_value = '0'
 	rx_value = '0'
@@ -768,15 +768,7 @@ try:
 				print("Doppler frequency shift is disabled.")	
 		else:
 			doppler_mode = 'off'
-			print("Doppler frequency shift is disabled.")
-		if len(config) > 14:
-			if config[14] == 'yes' or config[14] == 'y':		
-				no_doppler_rx = True
-				print("RX Doppler is OFF")
-			else:
-				no_doppler_rx = False
-		else:
-			no_doppler_rx = False
+			print("Doppler frequency shift is disabled.")	
 		print(config)
 		print
 #		print(callsign)
@@ -836,10 +828,7 @@ if (doppler_mode == 'sim'):
       index = index % 661		
       print(f"relative time: {relative_time:.1f} seconds after start is AOS index: {index}")
       table_row = doppler_table[index]
-      if no_doppler_rx:	
-        rx_doppler_shift_hz = 0	  
-      else:	  
-      	rx_doppler_shift_hz = table_row["doppler_434_khz"] # * 1000
+      rx_doppler_shift_hz = table_row["doppler_434_khz"] # * 1000
       if (mode == 'e'):
         tx_doppler_shift_hz = table_row["doppler_144_khz"] # * 1000
       else:
