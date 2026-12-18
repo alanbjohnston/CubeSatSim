@@ -315,75 +315,42 @@ def program_fm(rx, tx, rxpl_value, sq, txpl_value):
 
 def start_repeater(tx_freq_hz, rx_freq_hz):
 	global txLed
-	global rtl_present
-	global rtl_gain
 	try:
 		print("Starting repeater")
-
-		if rtl_present:
-			if abs(rx_freq_hz - tx_freq_hz) < 300000: 
-				if (tx_freq_hz < rx_freq_hz):
-					tx_freq_hz = rx_freq_hz - 300000
-				else:
-					tx_freq_hz = rx_freq_hz + 300000					
-				print("Adjusting Repeater TX frequency to avoid overlap")				
-
-		else:	
-			if abs(rx_freq_hz - 3 * tx_freq_hz) < 10000: 
-				tx_freq_hz = tx_freq_hz + 30000
-				print("Adjusting Repeater TX frequency to avoid 3rd harmonic RX")
-						
+	
+		if abs(rx_freq_hz - 3 * tx_freq_hz) < 10000: 
+			tx_freq_hz = tx_freq_hz + 30000
+			print("Adjusting Repeater TX frequency to avoid 3rd harmonic RX")
+		
 		output(txLed, 1)
 		txr = "{:.3f}".format(tx_freq_hz/1e3)
 		print(txr)
-
-		if rtl_present:
-			system("sudo killall -9 nc > /dev/null 2>&1")
-			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
-#			system("sudo killall -9	sendiq > /dev/null 2>&1")  		# don't killall as it eventually crashes	
-			system("sudo nc -l 8011 | sudo sendiq -i- -s 250000 -t u8 -f " + "{:.0f}".format(tx_freq_hz) + " > /dev/null 2>&1 &")
-			sleep(0.1)
-			system("rtl_sdr -f " + "{:.0f}".format(rx_freq_hz) + " -s 250000 -g " + "{:.0f}".format(rtl_gain) + " - | nc localhost 8011 &")
-		else:	
-			system("sudo rpitx -i null > /dev/null 2>&1")
-			system("sudo killall -9 arecord > /dev/null 2>&1")
-			system("sudo killall -9 nc > /dev/null 2>&1")
-		#	system("sudo killall -9 rpitx > /dev/null 2>&1")
-			print("Resetting audio")
-			system("sudo /etc/init.d/alsa-utils stop")
-			system("sudo /etc/init.d/alsa-utils start")
-			print("Finished resetting audio")			
-			system("sudo nc -l 8011 | csdr convert_i16_f | csdr gain_ff 10000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + txr + " > /dev/null 2>&1 &")
-			sleep(0.5)
-			system("sudo arecord -D shared_mic -r48000 -fS16_LE -c1 | nc localhost 8011 &")
+		system("sudo nc -l 8011 | csdr convert_i16_f | csdr gain_ff 10000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + txr + " > /dev/null 2>&1 &")
+		sleep(0.5)
+		system("sudo arecord -D shared_mic -r48000 -fS16_LE -c1 | nc localhost 8011 &")
 	except Exception as e:
 		print(f"An error occurred: {e}")
 		print("start_repeater failed")
 
 def stop_repeater():
 	global txLed
-	global rtl_present
-	output(txLed, 0)
 	try:
-		if rtl_present:
-			system("sudo killall -9 nc > /dev/null 2>&1")
-			system("sudo killall -9 rtl_sdr > /dev/null 2>&1")
-#			system("sudo killall -9	sendiq > /dev/null 2>&1") 
-			print("Finished resetting RTL-SDR")
-		else:	
-			system("sudo rpitx -i null > /dev/null 2>&1")
-			system("sudo killall -9 arecord > /dev/null 2>&1")
-			system("sudo killall -9 nc > /dev/null 2>&1")
-		#	system("sudo killall -9 rpitx > /dev/null 2>&1")
-			print("Resetting audio")
-			system("sudo /etc/init.d/alsa-utils stop")
-			system("sudo /etc/init.d/alsa-utils start")
-			print("Finished resetting audio")			
+	#	print("No carrier detected, stopping repeater")
+		output(txLed, 0)
+		system("sudo rpitx -i null > /dev/null 2>&1")
+		system("sudo killall -9 arecord > /dev/null 2>&1")
+		system("sudo killall -9 nc > /dev/null 2>&1")
+	#	system("sudo killall -9 rpitx > /dev/null 2>&1")
+		print("Resetting audio")
+		system("sudo /etc/init.d/alsa-utils stop")
+		system("sudo /etc/init.d/alsa-utils start")
+		print("Finished resetting audio")
+	#	print("Ready to detect carrier")
 	except Exception as e:
 		print(f"An error occurred: {e}")
 		print("stop_repeater failed")
 
-def update_doppler(fm="yes", doppler_rx="yes"):
+def update_doppler(fm="yes"):
 
 	try:
 		global start_time
@@ -467,10 +434,7 @@ def update_doppler(fm="yes", doppler_rx="yes"):
 				tx_doppler_shift = tx_frequency - tx_center
 				rx_doppler_shift = -1 * (rx_center/tx_center) * tx_doppler_shift
 				new_tx_frequency = tx_frequency
-				if doppler_rx:
-					new_rx_frequency = rx_center + rx_doppler_shift
-				else:
-					new_rx_frequency = rx_center 
+				new_rx_frequency = rx_center + rx_doppler_shift
 				print("Calculating RX frequency using offset from TX frequency!")
 ##				print(f"Tx Doppler Shift: {tx_doppler_shift:.0f}  Frequency: {new_tx_frequency:.0f}")
 ##				print(f"Rx Doppler Shift: {rx_doppler_shift:.0f}  Frequency: {new_rx_frequency:.0f}")
@@ -673,7 +637,6 @@ txc_pin = 7
 squelch = 6
 green = 16
 powerPin = 16
-txLed = 27
 morse_timing = 0.09 # 0.1
 two_meter_rpitx = False
 restore_txc = False
@@ -686,7 +649,17 @@ setup(27, "up")
 setup(txc_pin, "up")
 setup(green, "out")
 output(powerPin, 1)
+
+transmit = False
+txLed = 27
+if input(12) == False:
+	print("LPF present")
+	transmit = True
+else:
+	print("No LPF")
+
 setup(txLed, "out")
+
 setup(pd, "out")
 #output(pd, 1)
 output(pd, 0)
@@ -733,7 +706,7 @@ if __name__ == "__main__":
 			skip = True
 			print("Skipping delay and CW ID")
 			
-#	print(transmit)
+	print(transmit)
 
 	uptime_time = 55  #  55 second boot time if Pi Zero 
 	try:
@@ -891,22 +864,6 @@ if __name__ == "__main__":
 #				system("sudo systemctl stop rigctld")
 		else:
 			system("sudo systemctl stop rigctld")
-		if len(config) > 14:
-			if config[14] == 'yes' or config[14] == 'y':		
-				no_doppler_rx = True
-				print("RX Doppler is OFF")
-			else:
-				no_doppler_rx = False
-		else:
-			no_doppler_rx = False	
-		if len(config) > 15:
-			if config[15] == 'yes' or config[15] == 'y':		
-				transponder = True
-				print("Transponder setting is ON")
-			else:
-				transponder = False
-		else:
-			transponder = False				
 		print(config)
 		print
 #		print(callsign)
@@ -1060,13 +1017,7 @@ if __name__ == "__main__":
 		else:
 			print("Don't transmit CW ID since command_tx is False or APRS mode or change of mode")
 	
-	transmit = False
-	if input(12) == False:
-		print("LPF present")
-		transmit = True
-	else:
-		print("No LPF")
-	
+		
 	if (transmit):
 #		print 'Length: ', len(sys.argv)
     
@@ -1509,109 +1460,41 @@ if __name__ == "__main__":
 								sleep(9 - time.perf_counter() + start)
 	#					else:	
 					sleep(0.6)
-		elif (mode == 'e'):  
+		elif (mode == 'e'):  # code based on https://zr6aic.blogspot.com/2016/11/creating-2m-fm-repeater-with-raspberry.html
+			print("Cross Band Repeater Mode")
+#			print("Stopping command and control")
+#			system("sudo systemctl stop command")
+			print("turn on FM rx")
+			output(pd, 1)
+			output(ptt, 1)
+			setup(squelch, "up")  ## pull up in case pin is not connected	
+#			txf = float(tx) - 288.9
+#			print("Transmit frequency: ",txf)
+			if (command_tx != True):
+				print("Beacon mode off so no repeater transmission")
 
-			query = ["lsusb"]
-			try:
-				result = subprocess.run(query, capture_output=True, text=True, check=True)
-				print(f"Command run was: {query}")
-				rtl_present = "RTL" in result.stdout.strip()
-				print(f"Output of the command (stdout): {rtl_present}")
-			except subprocess.CalledProcessError as e:
-				print(f"Command failed with return code: {e.returncode}")
-				print(f"Command run was: {e.cmd}")
-				rtl_present = "RTL" in e.stdout.strip()
-				print(f"Output of the command (stdout): {e.stdout}")
-				print(f"Error output of the command (stderr): {e.stderr}")
-
-			if not transponder:	# deactivate transponder mode if not set in sim.cfg
-				rtl_present = False
-					
-			if rtl_present:
-				print("Cross Band Linear Transponder Mode")
-
-				try:
-					file = open("/home/pi/CubeSatSim/rtl_gain.txt", "r")
-					string = file.read()
-					rtl_gain = int(string)
-					file.close()
-				except:
-					rtl_gain = 10
-	#				if (debug_mode == 1):
-					print("Can't open rtl_gain.txt file, setting to 10")
-					file = open("/home/pi/CubeSatSim/rtl_gain.txt", "w")
-					rtl_string = str(rtl_gain)
-					file.write(rtl_string)
-					file.close()
-				print("rtl_gain: ")
-				print(rtl_gain)	
-				
-				start_time = time.perf_counter()
-				if (command_tx == True):
-					print("Transponder activated")
+			print("Ready to detect carrier")
+#			if (doppler_mode):
+#				update_doppler()
+#				txr = "{:.3f}".format(tx_doppler_freq_hz/1e6)
+#			cw_transmit_fm(callsign + status, txr)	
+			start_time = time.perf_counter()
+						
+			while True:
+				if (input(squelch) == False) and (command_tx == True):
+					print("Carrier detected")
 					if (doppler_mode):
-						if no_doppler_rx:
-							update_doppler("no", "no")
-						else:
-							update_doppler("no", "yes")
+						update_doppler() 
 						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
 					else:
 						start_repeater(txrf * 1e6, rxf * 1e6)
-				else:
-					print("Transponder not activiated - beacon off")
-				while True:
-						
-					if ((time.perf_counter() - start_time) > 30) and doppler_mode:
-						if no_doppler_rx:
-							update_doppler("no", "no")
-						else:
-							update_doppler("no", "yes")
-						stop_repeater()
-						start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
-						start_time = time.perf_counter()
-					sleep(5)	
-			else:	
-			# code based on https://zr6aic.blogspot.com/2016/11/creating-2m-fm-repeater-with-raspberry.html
-				print("Cross Band Repeater Mode")
-	#			print("Stopping command and control")
-	#			system("sudo systemctl stop command")
-				print("turn on FM rx")
-				output(pd, 1)
-				output(ptt, 1)
-				setup(squelch, "up")  ## pull up in case pin is not connected	
-	#			txf = float(tx) - 288.9
-	#			print("Transmit frequency: ",txf)
-				if (command_tx != True):
-					print("Beacon mode off so no repeater transmission")
-	
-				print("Ready to detect carrier")
-	#			if (doppler_mode):
-	#				update_doppler()
-	#				txr = "{:.3f}".format(tx_doppler_freq_hz/1e6)
-	#			cw_transmit_fm(callsign + status, txr)	
-				start_time = time.perf_counter()
-							
-				while True:
-					if (input(squelch) == False) and (command_tx == True):
-						print("Carrier detected")
-						if (doppler_mode):
-							if no_doppler_rx:
-								update_doppler("yes", "no")
-							else:
-								update_doppler("yes", "yes")
-							start_repeater(tx_doppler_freq_hz, rx_doppler_freq_hz)
-						else:
-							start_repeater(txrf * 1e6, rxf * 1e6)
-						while (input(squelch) == False):
-							sleep(1)
-						print("No carrier detected")
-						stop_repeater()
-					if ((time.perf_counter() - start_time) > 10) and doppler_mode:
-						if no_doppler_rx:
-							update_doppler("yes", "no")
-						else:
-							update_doppler("yes", "yes")
-						start_time = time.perf_counter()
+					while (input(squelch) == False):
+						sleep(1)
+					print("No carrier detected")
+					stop_repeater()
+				if ((time.perf_counter() - start_time) > 10) and doppler_mode:
+					update_doppler()
+					start_time = time.perf_counter()
 		else:
 			print("FSK") 
 			if (doppler_mode):
