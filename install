@@ -885,7 +885,7 @@ sudo systemctl start command
 sleep 10
 sudo rm /home/pi/CubeSatSim/command_control
 sudo systemctl restart command
-sudo alsactl init 
+sudo alsactl init &>/dev/null
 sleep 5
 /home/pi/CubeSatSim/config -L 75
 
