@@ -499,7 +499,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 	
 	sudo raspi-config nonint do_camera 0
 	
-	sudo raspi-config nonint do_legacy 0
+#	sudo raspi-config nonint do_legacy 0
 	
 	  sudo sed -i 's/console=serial0,115200 //g' /boot/firmware/cmdline.txt
 	
