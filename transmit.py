@@ -194,12 +194,12 @@ def increment_mode():
 		
 def camera_photo():
 	global cam_fail
-	global os_status
+	global os_version
 	sim_failure_check()
 	system("sudo rm /home/pi/CubeSatSim/camera_out.jpg")
 	stored_image = False
 	try:
-		if os_status == "bookworm":
+		if os_version != "bullseye":
 			system("rpicam-still -n -o /home/pi/CubeSatSim/camera_out.jpg --width 320 --height 256") #  > /dev/null 2>&1")
 		else:
 			system("raspistill -n -o /home/pi/CubeSatSim/camera_out.jpg -w 320 -h 256")
@@ -908,19 +908,21 @@ if __name__ == "__main__":
 	try:
 		result = subprocess.run(query, capture_output=True, text=True, check=True)
 		print(f"Command run was: {query}")
-		os_status = result.stdout.strip()
-		print(f"Output of the command (stdout): {os_status}")
+		os_version = result.stdout.strip()
+		print(f"Output of the command (stdout): {os_version}")
 	except subprocess.CalledProcessError as e:
 #		print(f"Command failed with return code: {e.returncode}")
 		print(f"Command run was: {e.cmd}")
-		os_status = e.stdout.strip()
+		os_version = e.stdout.strip()
 		print(f"Output of the command (stdout): {e.stdout}")
 #		print(f"Error output of the command (stderr): {e.stderr}")
-	if os_status != "VERSION_CODENAME=bullseye":
-		os_status = "bookworm"
+	if os_version == "VERSION_CODENAME=bookworm:
+		os_version = "bookworm"
+	if os_version == "VERSION_CODENAME=bullseye":
+		os_version = "bullseye"
 	else:
-		os_status = "bullseye"
-	print (os_status)
+		os_version = "trixie"
+	print (os_version)
 	
 	card = "Headphones"  # default using pcm audio output of Pi Zero
 #	card = "Device" # using USB sound card for audio output	
@@ -1218,7 +1220,7 @@ if __name__ == "__main__":
 #					from pysstv.sstv import SSTV
 #				camera = PiCamera()
 				print("Testing for camera")
-				if os_status == "bookworm":
+				if os_version != "bullseye":
 					system("rpicam-still -n -o /home/pi/CubeSatSim/camera_out.jpg --width 320 --height 256") #  > /dev/null 2>&1")
 				else:
 					system("raspistill -n -o /home/pi/CubeSatSim/camera_out.jpg -w 320 -h 256")			
