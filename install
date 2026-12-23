@@ -396,7 +396,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 			echo
 			echo "Graphical User Interface is running!"
 			echo 
-			echo "Do you want to reboot and switch GUI off so you can compile rpitx-ui (y/n)?"
+			echo "Do you want to reboot and switch Desktop GUI off so you can compile rpitx-ui (y/n)?"
 			echo "GUI can be re-enabled after compilation is complete."
 			read answer
 		
@@ -483,8 +483,10 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
 				echo "Enaling GUI after next reboot!"
 				sudo raspi-config nonint do_boot_behaviour B4
+				/home/pi/CubeSatSim/config -V 0 # Trixie 64 bit needs all cpus running
 			else
 				echo "You can enable the GUI anytime using the sudo raspi-config command."
+				/home/pi/CubeSatSim/config -V 2  # set maxcpus to 2 if not running Desktop GUI
 				exit
 			fi
 		fi
@@ -614,8 +616,6 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 #	  fi
 
 fi
-
-/home/pi/CubeSatSim/config -V 2  # set maxcpus to 2
 
 # FILE=/etc/modprobe.d/alsa-base.conf
 # if [ -f "$FILE" ]; then
