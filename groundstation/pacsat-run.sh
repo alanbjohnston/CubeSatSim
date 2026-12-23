@@ -25,9 +25,13 @@ if [ ! $(systemctl get-default | grep graphical) ]; then
 	if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
 		echo "Rebooting!"
 		sudo raspi-config nonint do_boot_behaviour B4
+		if grep -q 'trixie' /etc/os-release && grep 'Revision' /proc/cpuinfo | awk '{print $3}' | sed 's/^1000//' | grep -q '902120'; then
+    		echo "Pi Zero 2 and Trixie detected"
+			/home/pi/CubeSatSim/config -V 0  # turn off max cpus for Pi Zero 2
+		fi	
 		sudo reboot now
 	else
-		echo "You can run the Pacsat Ground Station next time you run the GUI."
+		echo "You can run the Pacsat Ground Station next time you run the Desktop GUI."
 		exit
 	fi
 fi
