@@ -916,7 +916,7 @@ if __name__ == "__main__":
 		os_version = e.stdout.strip()
 		print(f"Output of the command (stdout): {e.stdout}")
 #		print(f"Error output of the command (stderr): {e.stderr}")
-	if os_version == "VERSION_CODENAME=bookworm:
+	if os_version == "VERSION_CODENAME=bookworm":
 		os_version = "bookworm"
 	if os_version == "VERSION_CODENAME=bullseye":
 		os_version = "bullseye"
