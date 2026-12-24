@@ -7,7 +7,7 @@ hotspot_password=amsatcubesat
 hotspot_default=no	
 # Web Dashboard port number. If 80, no port needs to be entered in browser
 # dashboard_port=80
-# Web terminal setting during hotspot - note, there is no authentication for this!
+# Web terminal ttyd setting during hotspot - note, there is no authentication for this!
 web_term_hotspot=yes 
-# Web terminal setting during WiFi - note: there is no authentication for this!	
+# Web terminal ttyd setting during WiFi - note: there is no authentication for this!	
 web_term_wifi=no 
