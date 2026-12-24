@@ -215,6 +215,7 @@ if [[ $(grep 'bullseye' /etc/os-release) ]]; then
 		  	wget https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.armhf
 		  	chmod +x ttyd.armhf
 	      	sudo cp ttyd.armhf $FILE
+		fi	
 	  fi
 
 	if [ ! -d "/home/pi/rpitx" ]; then
