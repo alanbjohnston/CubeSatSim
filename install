@@ -511,6 +511,8 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 	sudo apt install -y rpd-wayland-core pi-greeter
 	sudo systemctl restart lightdm
 
+	sudo apt-mark manual rpd-wayland-core # prevent it from being auto removed by pulseaudio related packages
+
 	sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.0
 	
 	sudo cp /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.0
