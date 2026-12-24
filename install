@@ -47,17 +47,19 @@ else
 
 	touch /home/pi/CubeSatSim/command_control_direwolf
 
-    echo "creating $FILE"
-    echo "AMSAT 0 0 0 no 3 434.9 435 no 0 0 no 60 no" > /home/pi/CubeSatSim/sim.cfg
+	FILE=/home/pi/CubeSatSim/sim.cfg
+	if [ ! -f "$FILE" ]; then
+    	echo "creating $FILE"
+    	echo "AMSAT 0 0 0 no 3 434.9 435 no 0 0 no 60 no" > /home/pi/CubeSatSim/sim.cfg
 
-	echo "434900000 435000000" > frequency.txt
+		echo "434900000 435000000" > frequency.txt
 
-	cp /home/pi/CubeSatSim/hotspot_ini /home/pi/CubeSatSim/hotspot.ini
+		cp /home/pi/CubeSatSim/hotspot_ini /home/pi/CubeSatSim/hotspot.ini
 
-	/home/pi/CubeSatSim/config -c -n
+		/home/pi/CubeSatSim/config -c -n
 
-	/home/pi/CubeSatSim/config -l -n
-
+		/home/pi/CubeSatSim/config -l -n
+	fi	
 fi
 
 FILE=/home/pi/CubeSatSim/hotspot.ini
@@ -653,6 +655,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 			wget https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.armhf
 			chmod +x ttyd.armhf
 			sudo cp ttyd.armhf $FILE
+		fi	
 	  fi
 fi
 
