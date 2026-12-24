@@ -493,6 +493,13 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 
 	fi
 
+	sudo apt update 
+	echo
+	echo "Updating lightdm for wayland - this takes a long time..."
+	echo
+	sudo apt install -y rpd-wayland-core pi-greeter
+	sudo systemctl restart lightdm
+
 	sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.0
 	
 	sudo cp /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.0
@@ -550,6 +557,13 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		echo "adding modules-load=dwc2,g_ether to /boot/firmware/cmdline.txt"
 		sudo sed -i 's/ rootwait/ rootwait modules-load=dwc2,g_ether/g' /boot/firmware/cmdline.txt
 	  fi
+
+	  if [[ $(grep 'wayland=on' /boot/firmware/cmdline.txt) ]]; then
+	    echo "wayland=on already in /boot/firmware/cmdline.txt"
+	  else
+	    echo "adding wayland=on to /boot/firmware/cmdline.txt"
+	    sudo sed -i 's/ rootwait/ rootwait wayland=on/g' /boot/firmware/cmdline.txt
+	  fi	  
 	  
 	  if [[ $(grep 'dtparam=audio=on' /boot/firmware/config.txt) ]]; then
 		echo "dtparam=audio=on already in /boot/firmware/config.txt"
