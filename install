@@ -201,10 +201,18 @@ if [[ $(grep 'bullseye' /etc/os-release) ]]; then
 	  if [ -f "$FILE" ]; then
     	  echo "$FILE exists."
 	  else
-	      cd /tmp
-		  wget https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.armhf
-		  chmod +x ttyd.armhf
-	      sudo cp ttyd.armhf $FILE
+	    cd /tmp
+		BITS=$(getconf LONG_BIT)
+ 		if [ $BITS == "64" ]; then
+			echo "64 bit ttyd install"
+			wget https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.aarch64
+		  	chmod +x ttyd.aarch64
+	      	sudo cp ttyd.aarch64 $FILE
+		else
+			echo "32 bit ttyd install"
+		  	wget https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.armhf
+		  	chmod +x ttyd.armhf
+	      	sudo cp ttyd.armhf $FILE
 	  fi
 
 	if [ ! -d "/home/pi/rpitx" ]; then
@@ -629,6 +637,23 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		sudo sed -i 's/Storage=volatile/Storage=persistent/g' /etc/systemd/journald.conf
 #	  fi
 
+	  FILE=/usr/bin/ttyd
+	  if [ -f "$FILE" ]; then
+		  echo "$FILE exists."
+	  else
+		cd /tmp
+		BITS=$(getconf LONG_BIT)
+		if [ $BITS == "64" ]; then
+			echo "64 bit ttyd install"
+			wget https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.aarch64
+			chmod +x ttyd.aarch64
+			sudo cp ttyd.aarch64 $FILE
+		else
+			echo "32 bit ttyd install"
+			wget https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.armhf
+			chmod +x ttyd.armhf
+			sudo cp ttyd.armhf $FILE
+	  fi
 fi
 
 # FILE=/etc/modprobe.d/alsa-base.conf
