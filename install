@@ -506,7 +506,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 
 	sudo apt update 
 	echo
-	echo "Updating lightdm for wayland - this takes a long time..."
+	echo "Updating lightdm for wayland - this might take a long time..."
 	echo
 	sudo apt install -y rpd-wayland-core pi-greeter
 	sudo systemctl restart lightdm
