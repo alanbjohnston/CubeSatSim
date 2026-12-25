@@ -1336,7 +1336,9 @@ if [ ! $(systemctl get-default | grep graphical) ]; then
 
 	if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
 		echo "Enaling GUI after next reboot!"
+		sudo apt install -y rpd-wayland-core pi-greeter
 		sudo raspi-config nonint do_boot_behaviour B4
+		sudo raspi-config nonint do_wayland W2
 		/home/pi/CubeSatSim/config -V 0 # Trixie 64 bit needs all cpus running
 	else
 		echo "You can enable the GUI anytime using the sudo raspi-config command."
