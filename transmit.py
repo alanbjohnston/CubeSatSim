@@ -555,12 +555,10 @@ def cw_transmit_fm(morse, tx):
 #		if sim_mode:
 #			status = status + " S"
 #		if (mode != 'e'):	
-		if (debug_mode == 1):
-#			system("echo 'hi hi de " + morse + "' > id.txt && gen_packets -M 20 /home/pi/CubeSatSim/id.txt -o /home/pi/CubeSatSim/morse.wav -r 48000 > /dev/null 2>&1 && cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3")
+		if (os_version == "trixie"):
 			system("echo 'hi hi de " + morse + "' > id.txt && gen_packets -M 20 /home/pi/CubeSatSim/id.txt -o /home/pi/CubeSatSim/morse.wav -r 48000 > /dev/null 2>&1 && sudo pinfm --audio /home/pi/CubeSatSim/morse.wav --freq " + tx + "e6")
 		else:
-#			system("echo 'hi hi de " + morse + "' > id.txt && gen_packets -M 20 /home/pi/CubeSatSim/id.txt -o /home/pi/CubeSatSim/morse.wav -r 48000 > /dev/null 2>&1 && cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
-			system("echo 'hi hi de " + morse + "' > id.txt && gen_packets -M 20 /home/pi/CubeSatSim/id.txt -o /home/pi/CubeSatSim/morse.wav -r 48000 > /dev/null 2>&1 && sudo pinfm --audio /home/pi/CubeSatSim/morse.wav --freq " + tx + "e6")
+			system("echo 'hi hi de " + morse + "' > id.txt && gen_packets -M 20 /home/pi/CubeSatSim/id.txt -o /home/pi/CubeSatSim/morse.wav -r 48000 > /dev/null 2>&1 && cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
 
 		#		else:
 #			if (debug_mode == 1):
@@ -612,7 +610,10 @@ def transmit_carrier(duration):
 	global txLed
 	try:
 		update_doppler("no")
-		command = "timeout -k 0.5 " + str(duration) + " sudo pitune --freq " + str(tx_doppler_freq_hz) + " > /dev/null 2>&1" # 434.9e6
+		if (os_version == "trixie"):
+			command = "timeout -k 0.5 " + str(duration) + " sudo pitune --freq " + str(tx_doppler_freq_hz) + " > /dev/null 2>&1" # 434.9e6
+		else:
+			command = "timeout -k 0.5 " + str(duration) + " sudo tune -f " + str(tx_doppler_freq_hz) + " > /dev/null 2>&1" # 434.9e6			
 		start = "sudo tune -f " + str(tx_doppler_freq_hz) + " &" # + " & > /dev/null 2>&1" # 434.9e6
 		stop = "sudo rpitx -f 434.9e6 &"
 	#	killrpitx = "sudo killall -9 rpitx &"
@@ -716,7 +717,10 @@ if __name__ == "__main__":
 		f = open("/home/pi/CubeSatSim/pi_zero2", "r")
 		f.close()
 		print("Pi Zero 2 detected!")
-		uptime_time = 40  # 30 second boot time if Pi Zero 2
+		if (os_version == "trixie"):
+			uptime_time = 40  # 30 second boot time if Pi Zero 2
+		else:
+			uptime_time = 30  # 30 second boot time if Pi Zero 2		
 	except:
 		print("Pi Zero 2 not detected")
 
@@ -1121,12 +1125,10 @@ if __name__ == "__main__":
 #							system("echo 'AMSAT-11>APCSS:010101/hi hi ' >> t.txt")
 							system("echo 'AMSAT-11>APCSS:010101/hi hi ' | sudo tee -a /home/pi/CubeSatSim/t.txt")
 
-							if (debug_mode == 1):
-#								system("gen_packets -o /home/pi/CubeSatSim/telem.wav /home/pi/CubeSatSim/t.txt -r 48000 > /dev/null 2>&1 && cat /home/pi/CubeSatSim/telem.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3")
+							if (os_version == "trixie"):
 								system("gen_packets -o /home/pi/CubeSatSim/telem.wav /home/pi/CubeSatSim/t.txt -r 48000 > /dev/null 2>&1 && sudo pinfm --audio /home/pi/CubeSatSim/telem.wav --freq " + tx + "e6")
 							else:
-#								system("gen_packets -o /home/pi/CubeSatSim/telem.wav /home/pi/CubeSatSim/t.txt -r 48000 > /dev/null 2>&1 && cat /home/pi/CubeSatSim/telem.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
-								system("gen_packets -o /home/pi/CubeSatSim/telem.wav /home/pi/CubeSatSim/t.txt -r 48000 > /dev/null 2>&1 && sudo pinfm --audio /home/pi/CubeSatSim/telem.wav --freq " + tx + "e6")
+								system("gen_packets -o /home/pi/CubeSatSim/telem.wav /home/pi/CubeSatSim/t.txt -r 48000 > /dev/null 2>&1 && cat /home/pi/CubeSatSim/telem.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
 					
 						sleep(0.1)  
 #						output (ptt, 1)
@@ -1192,12 +1194,10 @@ if __name__ == "__main__":
 										output (ptt, 1)
 		#								output (pd, 0)
 									else:
-										if (debug_mode == 1):
-#											system("cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3")
+										if (os_version == "trixie"):
 											system("sudo pinfm --audio /home/pi/CubeSatSim/morse.wav --freq " + tx + "e6")
 										else:
-											system("sudo pinfm --audio /home/pi/CubeSatSim/morse.wav --freq " + tx + "e6")
-#											system("cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")		
+											system("cat /home/pi/CubeSatSim/morse.wav | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")		
 									output(txLed, 0)
 									
 	#						command_control_check()
@@ -1262,12 +1262,10 @@ if __name__ == "__main__":
 							output (ptt, 1)
 #							output(pd, 0)
 						else:	
-							if (debug_mode == 1):
-#								system("cat /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3")
+							if (os_version == "trixie"):
 								system("sudo pinfm --audio /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav --freq " + tx + "e6")
 							else:
-#								system("cat /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
-								system("sudo pinfm --audio /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav --freq " + tx + "e6")
+								system("cat /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
 
 						output(txLed, 0)
 
@@ -1299,12 +1297,10 @@ if __name__ == "__main__":
 							output(ptt, 1)
 #							output (pd, 0)
 						else:	
-							if (debug_mode == 1):
-#								system("cat /home/pi/CubeSatSim/camera_out.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3")
+							if (os_version == "trixie"):
 								system("sudo pinfm --audio /home/pi/CubeSatSim/camera_out.jpg.wav --freq " + tx + "e6")
 							else:
-#								system("cat /home/pi/CubeSatSim/camera_out.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
-								system("sudo pinfm --audio /home/pi/CubeSatSim/camera_out.jpg.wav --freq " + tx + "e6")
+								system("cat /home/pi/CubeSatSim/camera_out.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
 						output(txLed, 0)
 #						output (ptt, 1)
 					
@@ -1340,13 +1336,10 @@ if __name__ == "__main__":
 							output(ptt, 1)
 #							output (pd, 0)
 						else:	
-							if (debug_mode == 1):
-#								system("cat /home/pi/CubeSatSim/sstv_image_1_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3")
+							if (os_version == "trixie"):
 								system("sudo pinfm --audio /home/pi/CubeSatSim/sstv_image_1_320_x_256.jpg.wav --freq " + tx + "e6")
 							else:
-#								system("cat /home/pi/CubeSatSim/sstv_image_1_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
-								system("sudo pinfm --audio /home/pi/CubeSatSim/sstv_image_1_320_x_256.jpg.wav --freq " + tx + "e6")
-
+								system("cat /home/pi/CubeSatSim/sstv_image_1_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
 						output(txLed, 0)
 #						output (ptt, 1)
 #						output(pd, 0)
@@ -1379,14 +1372,10 @@ if __name__ == "__main__":
 								output(ptt, 1)
 #								output (pd, 0)
 							else:
-								if (debug_mode == 1):
-#									system("cat /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3") 
+								if (os_version == "trixie"):
 									system("sudo pinfm --audio /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav --freq " + tx + "e6")
-
 								else:
-#									system("cat /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
-									system("sudo pinfm --audio /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav --freq " + tx + "e6")
-
+									system("cat /home/pi/CubeSatSim/sstv_image_2_320_x_256.jpg.wav | csdr convert_i16_f | csdr gain_ff 14000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 > /dev/null 2>&1")
 							output(txLed, 0)
 #							output (ptt, 1)
 #							output(pd, 0)
@@ -1395,9 +1384,10 @@ if __name__ == "__main__":
 					print("image 2 did not load - copy from CubeSatSim/sstv directory")
 					if (txc == False):
 						if (command_tx == True):
-#							system("(while true; do (sleep 10 && cat /home/pi/CubeSatSim/wav/sstv.wav); done) | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 &")
-							system("(while true; do (sleep 10 && sudo pinfm --audio /home/pi/CubeSatSim/wav/sstv.wav --freq " + tx + "e6 ; done)")
-
+							if (os_version == "trixie"):
+								system("(while true; do (sleep 10 && sudo pinfm --audio /home/pi/CubeSatSim/wav/sstv.wav --freq " + tx + "e6 ; done)")
+							else:
+								system("(while true; do (sleep 10 && cat /home/pi/CubeSatSim/wav/sstv.wav); done) | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo rpitx -i- -m RF -f " + tx + "e3 &")
 					while 1:
 						if (command_tx == True):
 							if (doppler_mode):
@@ -1434,10 +1424,11 @@ if __name__ == "__main__":
 			output(ptt, 1)
 			
 			if (command_tx == True):
-#				system("sudo nc -l 8080 | csdr convert_i16_f | csdr fir_interpolate_cc 2 | csdr dsb_fc | csdr bandpass_fir_fft_cc 0.002 0.06 0.01 | csdr fastagc_ff | sudo /home/pi/rpitx/sendiq -i /dev/stdin -s 96000 -f 434.9e6 -t float &")
-##				system("sudo nc -l 8080 | csdr convert_i16_f | csdr fir_interpolate_cc 2 | csdr dsb_fc | csdr bandpass_fir_fft_cc 0.002 0.06 0.01 | csdr fastagc_ff | sudo /home/pi/rpitx/sendiq -i /dev/stdin -s 96000 -f " + tx + "e6 -t float &")
-				system("sudo nc -l 8080 | csdr convert_i16_f | csdr fir_interpolate_cc 2 | csdr dsb_fc | csdr bandpass_fir_fft_cc 0.002 0.06 0.01 | csdr fastagc_ff | sudo pisendiq --stdin --sample-rate 96000 --freq " + tx + "e6 --format f32 &")
-###				system("sudo nc -l 8080 | csdr convert_i16_f | sudo pissb --stdin --freq " + tx + "e6 &") # stdin needs WAV wrapper at start
+				if (os_version == "trixie"):
+					system("sudo nc -l 8080 | csdr convert_i16_f | csdr fir_interpolate_cc 2 | csdr dsb_fc | csdr bandpass_fir_fft_cc 0.002 0.06 0.01 | csdr fastagc_ff | sudo pisendiq --stdin --sample-rate 96000 --freq " + tx + "e6 --format f32 &")
+			##		system("sudo nc -l 8080 | csdr convert_i16_f | sudo pissb --stdin --freq " + tx + "e6 &") # stdin needs WAV wrapper at start
+				else:
+					system("sudo nc -l 8080 | csdr convert_i16_f | csdr fir_interpolate_cc 2 | csdr dsb_fc | csdr bandpass_fir_fft_cc 0.002 0.06 0.01 | csdr fastagc_ff | sudo /home/pi/rpitx/sendiq -i /dev/stdin -s 96000 -f " + tx + "e6 -t float &")
 			print("Turning LED on/off and listening for carrier")
 			image_id = random.randint(0, 255)
 			print("Initial image_id: " + str(image_id) + "\n")
@@ -1525,8 +1516,10 @@ if __name__ == "__main__":
 			output(ptt, 1)
 			
 			if (command_tx == True):
-#				system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 &")
-				system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 0.5 | csdr fmmod_fc | sudo pisendiq --stdin --sample-rate 48000 --freq " + tx + "e6 --format f32 &")				
+				if (os_version == "trixie"):
+					system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 0.5 | csdr fmmod_fc | sudo pisendiq --stdin --sample-rate 48000 --freq " + tx + "e6 --format f32 &")				
+				else:
+					system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 &")
 			print("Turning LED on/off and listening for carrier")
 			while 1:
 				output(txLed, 0)
