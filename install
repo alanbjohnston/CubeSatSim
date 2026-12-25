@@ -239,9 +239,9 @@ if [[ $(grep 'bullseye' /etc/os-release) ]]; then
 		fi
 	fi
 
-  fi
+	sudo apt-get remove pulseaudio -y
 
-  sudo apt-get remove pulseaudio -y
+fi
 
 if [[ $(grep 'bookworm' /etc/os-release) ]]; then
 	
