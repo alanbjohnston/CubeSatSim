@@ -459,54 +459,37 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		fi
 
 		cd
+		echo "compiling rpitx-ui"
 		git clone https://github.com/IgrikXD/rpitx-ui
-		cd rpitx-ui
+	fi
+	cd
+	cd rpitx-ui
 
 #		echo "don't compile dvb to avoid out of memory crash"
 #		sudo sed -i 's/add_subdirectory(pidvb)/#add_subdirectory(pidvb)/g' src/CMakeLists.txt  
 
-		echo "don't prompt for reboot at end of install.sh"
-		sudo sed -i 's/if \[ -e "\${REBOOT_REQUIRED_FLAG}" ]; then/if false; then/g' install.sh
+	echo "don't prompt for reboot at end of install.sh"
+	sudo sed -i 's/if \[ -e "\${REBOOT_REQUIRED_FLAG}" ]; then/if false; then/g' install.sh
 
 #		echo "changing to cmake --parallel 1 so that Pi Zero 2 doesn't run out of memory"
 #		sudo sed -i 's/--parallel "${BUILD_JOBS}"/--parallel 1/g' install.sh
 
-		./install.sh
+	./install.sh
 
+	cd
+	sudo apt-get update
+	sudo apt-get install -y libsndfile1-dev git
+	sudo apt-get install -y imagemagick libfftw3-dev 
+	#For rtl-sdr use
+	sudo apt-get install -y rtl-sdr buffer
+	# We use CSDR as a dsp for analogs modes thanks to HA7ILM
+	if [ ! -d "/home/pi/csdr" ]; then
 		echo "Compiling csdr"
-		cd
-		sudo apt-get update
-		sudo apt-get install -y libsndfile1-dev git
-		sudo apt-get install -y imagemagick libfftw3-dev 
-		#For rtl-sdr use
-		sudo apt-get install -y rtl-sdr buffer
-		# We use CSDR as a dsp for analogs modes thanks to HA7ILM
 		git clone https://github.com/F5OEO/csdr
-		cd csdr || exit
-		make && sudo make install
-		cd ../ || exit
-
-	else
-
-		if [ ! $(systemctl get-default | grep graphical) ]; then
-		
-			echo "Graphical User Interface not running!"
-			echo 
-			echo "Do you want to switch to GUI on your next reboot?"
-			read answer
-		
-			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
-				echo "Enaling GUI after next reboot!"
-				sudo raspi-config nonint do_boot_behaviour B4
-				/home/pi/CubeSatSim/config -V 0 # Trixie 64 bit needs all cpus running
-			else
-				echo "You can enable the GUI anytime using the sudo raspi-config command."
-				/home/pi/CubeSatSim/config -V 2  # set maxcpus to 2 if not running Desktop GUI
-				exit
-			fi
-		fi
-
-	fi
+	fi	
+	cd csdr || exit
+	make && sudo make install
+	cd ../ || exit
 
 	sudo apt update 
 	echo
@@ -515,7 +498,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 	sudo apt install -y rpd-wayland-core pi-greeter
 #	sudo systemctl restart lightdm
 
-#	sudo apt-mark manual rpd-wayland-core # prevent it from being auto removed by pulseaudio related packages
+	sudo apt-mark manual rpd-wayland-core # prevent it from being auto removed by pulseaudio related packages
 
 	sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.0
 	
@@ -1341,6 +1324,25 @@ sudo apt-get autoremove -y
 if [[ $(gpio -v | grep "Pi 4") ]] && [[ ! $(sudo raspi-config nonint get_browser | grep "chromium") ]] ; then
 	echo "Since Pi 4, changing default browser to Chromium"
 	sudo raspi-config nonint do_browser chromium
+fi
+
+
+if [ ! $(systemctl get-default | grep graphical) ]; then
+
+	echo "Graphical User Interface not running!"
+	echo 
+	echo "Do you want to switch to GUI on your next reboot?"
+	read answer
+
+	if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
+		echo "Enaling GUI after next reboot!"
+		sudo raspi-config nonint do_boot_behaviour B4
+		/home/pi/CubeSatSim/config -V 0 # Trixie 64 bit needs all cpus running
+	else
+		echo "You can enable the GUI anytime using the sudo raspi-config command."
+		/home/pi/CubeSatSim/config -V 2  # set maxcpus to 2 if not running Desktop GUI
+		exit
+	fi
 fi
 
 if [[ $(gpio -v | grep "Pi 5") ]] && [[ ! $(sudo raspi-config nonint get_browser | grep "firefox") ]] ; then
