@@ -353,6 +353,7 @@ int main(int argc, char * argv[]) {
 
   // check for camera	
   FILE *cam_test;
+  cmdbuffer[0] = '\0';
   if (os_status == ON) {  // bookworm
  	  cam_test = popen("sudo rpicam-hello --list-cameras | grep 'No cameras available!'", "r");
 	  fgets(cmdbuffer, 1000, cam_test);
@@ -624,8 +625,9 @@ int main(int argc, char * argv[]) {
 
 	FILE *file2 = sopen(pythonVenv); // activate venv  
 	
-    file1 = sopen(pythonConfigStr);  // python sensor polling function	  
-
+    file1 = sopen(pythonConfigStr);  // python sensor polling function	 
+	  
+	cmdbuffer[0] = '\0';
     fgets(cmdbuffer, 1000, file1);
     fprintf(stderr, "pythonStr INA219 read result: %s\n", cmdbuffer);
   }
@@ -703,6 +705,7 @@ int main(int argc, char * argv[]) {
       int count1;
       char * token;
       fputc('\n', file1);
+	  cmdbuffer[0] = '\0';
       fgets(cmdbuffer, 1000, file1);
       fprintf(stderr, "Python INA219 read Result: %s\n", cmdbuffer);
 
