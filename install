@@ -417,6 +417,8 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		
 			if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
 				echo "Rebooting!  You will need to rerun the install command to continue the installation"
+				echo "e.g. typing CubeSatSim/install after logging back in"
+				echo
 				/home/pi/CubeSatSim/config -V 1  # set maxcpus to 1 so rpitx-ui doesn't run out of memory compiling
 				sudo raspi-config nonint do_boot_behaviour B2
 				sudo reboot now
@@ -1334,7 +1336,7 @@ if [ ! $(systemctl get-default | grep graphical) ]; then
 
 	echo "Graphical User Interface not running!"
 	echo 
-	echo "Do you want to switch to GUI on your next reboot?"
+	echo "Do you want to switch to GUI on your next reboot (y/n)?"
 	read answer
 
 	if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
