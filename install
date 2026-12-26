@@ -493,14 +493,14 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 	make && sudo make install
 	cd ../ || exit
 
-	sudo apt update 
-	echo
-	echo "Updating lightdm for wayland - this might take a long time..."
-	echo
-	sudo apt install -y rpd-wayland-core pi-greeter
+#	sudo apt update 
+#	echo
+#	echo "Updating lightdm for wayland - this might take a long time..."
+#	echo
+#	sudo apt install -y rpd-wayland-core pi-greeter
 #	sudo systemctl restart lightdm
-
-	sudo apt-mark manual rpd-wayland-core # prevent it from being auto removed by pulseaudio related packages
+#
+#	sudo apt-mark manual rpd-wayland-core # prevent it from being auto removed by pulseaudio related packages
 
 	sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.0
 	
@@ -510,7 +510,7 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 	
 	sudo raspi-config nonint do_camera 0
 	
-#	sudo raspi-config nonint do_legacy 0
+	sudo raspi-config nonint do_legacy 0
 	
 	  sudo sed -i 's/console=serial0,115200 //g' /boot/firmware/cmdline.txt
 	
@@ -1331,6 +1331,16 @@ if [[ $(gpio -v | grep "Pi 4") ]] && [[ ! $(sudo raspi-config nonint get_browser
 	sudo raspi-config nonint do_browser chromium
 fi
 
+if [[ $(gpio -v | grep "Pi 5") ]] && [[ ! $(sudo raspi-config nonint get_browser | grep "firefox") ]] ; then
+	echo "Since Pi 5, changing default browser to Firefox"
+	sudo raspi-config nonint do_browser firefox
+fi
+
+if [ "$NETWORK" = "0" ]  ; then
+	echo "Enabling NetworkManager.  You will need to login again and restart to complete the install/update."
+	sudo sed -i 's/managed=false/managed=true/g' /etc/NetworkManager/NetworkManager.conf # allow nmcli to manage WiFi
+	sudo systemctl enable --now NetworkManager && sudo nmcli networking on && sleep 5 && sudo nmcli dev wifi connect "$ssid" password "$password"
+fi
 
 if [ ! $(systemctl get-default | grep graphical) ]; then
 
@@ -1341,27 +1351,18 @@ if [ ! $(systemctl get-default | grep graphical) ]; then
 
 	if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
 		echo "Enaling GUI after next reboot!"
-		sudo apt install -y rpd-wayland-core pi-greeter
+#		sudo apt install -y rpd-wayland-core pi-greeter
 		sudo raspi-config nonint do_boot_behaviour B4
-		sudo raspi-config nonint do_wayland W2
-		/home/pi/CubeSatSim/config -V 0 # Trixie 64 bit needs all cpus running
+#		sudo raspi-config nonint do_wayland W2
+		if [[ $(grep 'trixie' /etc/os-release) ]]; then
+			echo "enabling all cpus for Trixie Desktop"
+			/home/pi/CubeSatSim/config -V 0 # Trixie 64 bit needs all cpus running
+		fi	
 	else
 		echo "You can enable the GUI anytime using the sudo raspi-config command."
 		/home/pi/CubeSatSim/config -V 2  # set maxcpus to 2 if not running Desktop GUI
 		exit
 	fi
-fi
-
-if [[ $(gpio -v | grep "Pi 5") ]] && [[ ! $(sudo raspi-config nonint get_browser | grep "firefox") ]] ; then
-	echo "Since Pi 5, changing default browser to Firefox"
-	sudo raspi-config nonint do_browser firefox
-fi
-
-
-if [ "$NETWORK" = "0" ]  ; then
-	echo "Enabling NetworkManager.  You will need to login again and restart to complete the install/update."
-	sudo sed -i 's/managed=false/managed=true/g' /etc/NetworkManager/NetworkManager.conf # allow nmcli to manage WiFi
-	sudo systemctl enable --now NetworkManager && sudo nmcli networking on && sleep 5 && sudo nmcli dev wifi connect "$ssid" password "$password"
 fi
 
 if [ "$noreboot" = "0" ] ; then  
