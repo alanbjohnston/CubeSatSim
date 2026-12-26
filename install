@@ -1010,10 +1010,13 @@ if [ -f "$FILE" ]; then
 fi
 
 if [[ -z $(sudo systemctl is-active packagekit | grep inactive) ]]; then 
-  echo "Removing packagekit so won't auto check for updates on boot"
-  sudo systemctl stop packagekit
-  sudo systemctl disable packagekit
-  sudo apt-get remove -y packagekit
+#   echo "Removing packagekit so won't auto check for updates on boot"
+#   sudo systemctl stop packagekit
+#   sudo systemctl disable packagekit
+#   sudo apt-get remove -y packagekit
+	echo "stop and mask packagekit.service"
+	sudo systemctl stop packagekit.service
+	sudo systemctl mask packagekit.service
 fi
 
 FILE=/etc/systemd/system/transmit.service
