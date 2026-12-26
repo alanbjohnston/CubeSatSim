@@ -355,7 +355,8 @@ int main(int argc, char * argv[]) {
   FILE *cam_test;
   cmdbuffer[0] = '\0';
   if (os_status == ON) {  // bookworm
- 	  cam_test = popen("sudo rpicam-hello --list-cameras | grep 'No cameras available!'", "r");
+ 	  cam_test = popen("sudo rpicam-hello --list-cameras", "r");
+	  printf("Camera test: sudo rpicam-hello --list-cameras");
 	  fgets(cmdbuffer, 1000, cam_test);
 	  char no_camera_present[] = "No cameras available!";
 	  // printf("strstr: %s \n", strstr( & cmdbuffer1, camera_present));
@@ -364,6 +365,7 @@ int main(int argc, char * argv[]) {
   else  // bullseye
   {
 	  cam_test = popen("vcgencmd get_camera", "r");
+	  printf("Camera test: vcgencmd get_camera");
 	  fgets(cmdbuffer, 1000, cam_test);
 	  char camera_present[] = "supported=1 detected=1";
 	  // printf("strstr: %s \n", strstr( & cmdbuffer1, camera_present));
