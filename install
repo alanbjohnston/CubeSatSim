@@ -1352,7 +1352,7 @@ if [ ! $(systemctl get-default | grep graphical) ]; then
 	read answer
 
 	if [ "$answer" = "y" ] || [ "$answer" = "yes" ]; then
-		echo "Enaling GUI after next reboot!"
+		echo "Enabling GUI after next reboot!"
 #		sudo apt install -y rpd-wayland-core pi-greeter
 		sudo raspi-config nonint do_boot_behaviour B4
 #		sudo raspi-config nonint do_wayland W2
