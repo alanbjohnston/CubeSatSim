@@ -1317,9 +1317,10 @@ if [ ! -d "/home/pi/Icons" ]; then
 	cd
 	mkdir Icons
 	cd Icons
+	echo "Downloading icons into /home/pi/Icons directory"
 	#wget http://cubesatsim.org/icons/*
 	#wget -r -nd --no-parent -A 'bar.*.tar.gz' http://url/dir/
-	wget -r -nd --no-parent -A '*' https://cubesatsim.org/icons/
+	wget -r -nd --no-parent -A '*' https://cubesatsim.org/icons/ &>/dev/null
 fi
 
 sudo apt-get install -y raspberrypi-ui-mods rpi-connect ttyd
