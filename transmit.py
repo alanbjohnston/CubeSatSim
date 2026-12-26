@@ -922,10 +922,24 @@ if __name__ == "__main__":
 #		print(f"Error output of the command (stderr): {e.stderr}")
 	if os_version == "VERSION_CODENAME=bookworm":
 		os_version = "bookworm"
-	if os_version == "VERSION_CODENAME=bullseye":
-		os_version = "bullseye"
 	else:
-		os_version = "trixie"
+		query = ["grep", "VERSION_CODENAME=bookworm", "/etc/os-release"] 
+		try:
+			result = subprocess.run(query, capture_output=True, text=True, check=True)
+			print(f"Command run was: {query}")
+			os_version = result.stdout.strip()
+			print(f"Output of the command (stdout): {os_version}")
+		except subprocess.CalledProcessError as e:
+	#		print(f"Command failed with return code: {e.returncode}")
+			print(f"Command run was: {e.cmd}")
+			os_version = e.stdout.strip()
+			print(f"Output of the command (stdout): {e.stdout}")
+	#		print(f"Error output of the command (stderr): {e.stderr}")		
+		
+		if os_version == "VERSION_CODENAME=bookworm":
+			os_version = "bookworm"
+		else:
+			os_version = "trixie"
 	print (os_version)
 	
 	card = "Headphones"  # default using pcm audio output of Pi Zero
