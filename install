@@ -650,8 +650,9 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 		fi	
 	  fi
 
-	  systemctl --user stop pulseaudio.service pulseaudio.socket # don't uninstall pulseaudio just disable it
-	  systemctl --user mask pulseaudio.service pulseaudio.socket
+	  echo "stop and mask pulseaudio.service"
+	  systemctl --user stop pulseaudio.service pulseaudio.socket &>/dev/null # don't uninstall pulseaudio just disable it
+	  systemctl --user mask pulseaudio.service pulseaudio.socket &>/dev/null
 	
 	  sudo mkdir -p /etc/pulse/client.conf.d
 	  echo "autospawn = no" | sudo tee /etc/pulse/client.conf.d/00-disable-autospawn.conf	  
