@@ -19,7 +19,7 @@ def output(pin, value):
 
 def uptime_seconds():
 	try:
-		system("sudo cat /proc/uptime > /home/pi/CubeSatSim/uptime")
+		system("sudo cat /proc/ > /home/pi/CubeSatSim/")
 		file = open("/home/pi/CubeSatSim/uptime")
 		up = file.read().split(" ")[0]
 		print(up)
@@ -712,15 +712,13 @@ if __name__ == "__main__":
 			
 	print(transmit)
 
-	uptime_time = 55  #  55 second boot time if Pi Zero 
+	uptime_time = 55  #  55 second boot time if Pi Zero or trixie
 	try:
 		f = open("/home/pi/CubeSatSim/pi_zero2", "r")
 		f.close()
 		print("Pi Zero 2 detected!")
-		if (os_version == "trixie"):
-			uptime_time = 40  # 30 second boot time if Pi Zero 2
-		else:
-			uptime_time = 30  # 30 second boot time if Pi Zero 2		
+		if (os_version != "trixie"):
+			uptime_time = 30  # 30 second boot time if Pi Zero 2 and not trixie		
 	except:
 		print("Pi Zero 2 not detected")
 
