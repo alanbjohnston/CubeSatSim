@@ -159,7 +159,7 @@ if __name__ == "__main__":
 						blink(7)
 						sleep(1)
 						
-					elif (mode == 'p'):
+					elif (mode == 'G'):
 						blink(8)
 						sleep(1)
 						
