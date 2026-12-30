@@ -1441,7 +1441,10 @@ if __name__ == "__main__":
 			##		system("sudo nc -l 8080 | csdr convert_i16_f | sudo pissb --stdin --freq " + tx + "e6 &") # stdin needs WAV wrapper at start
 				else:
 					system("sudo nc -l 8080 | csdr convert_i16_f | csdr fir_interpolate_cc 2 | csdr dsb_fc | csdr bandpass_fir_fft_cc 0.002 0.06 0.01 | csdr fastagc_ff | sudo /home/pi/rpitx/sendiq -i /dev/stdin -s 96000 -f " + tx + "e6 -t float &")
-			print("Turning LED on/off and listening for carrier")
+				print("Turning LED on/off and listening for commands")
+			else:
+				system("sudo nc -l 8080 > /dev/null")
+				print("Don't transmit")
 			image_id = random.randint(0, 255)
 			print("Initial image_id: " + str(image_id) + "\n")
 			while 1:
@@ -1532,6 +1535,9 @@ if __name__ == "__main__":
 					system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 0.5 | csdr fmmod_fc | sudo pisendiq --stdin --sample-rate 48000 --freq " + tx + "e6 --format f32 &")				
 				else:
 					system("sudo nc -l 8080 | csdr convert_i16_f | csdr gain_ff 7000 | csdr convert_f_samplerf 20833 | sudo /home/pi/rpitx/rpitx -i- -m RF -f " + tx + "e3 &")
+			else:
+				system("sudo nc -l 8080 > /dev/null")
+				print("Don't transmit")
 			print("Turning LED on/off and listening for carrier")
 			while 1:
 				output(txLed, 0)
