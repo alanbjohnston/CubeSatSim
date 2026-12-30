@@ -19,7 +19,7 @@ def output(pin, value):
 
 def uptime_seconds():
 	try:
-		system("sudo cat /proc/ > /home/pi/CubeSatSim/")
+		system("sudo cat /proc/uptime > /home/pi/CubeSatSim/uptime")
 		file = open("/home/pi/CubeSatSim/uptime")
 		up = file.read().split(" ")[0]
 		print(up)
