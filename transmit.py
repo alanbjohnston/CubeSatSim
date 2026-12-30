@@ -1116,8 +1116,8 @@ if __name__ == "__main__":
 					if (debug_mode == 1):
 						print("Packet ready!")
 					system("gen_packets -o /home/pi/CubeSatSim/telem.wav /home/pi/CubeSatSim/t.txt -r 48000 > /dev/null 2>&1")
-					system("cat /home/pi/CubeSatSim/t.txt")
 					if (command_tx == True):
+						system("cat /home/pi/CubeSatSim/t.txt")				
 						output(txLed, 1)
 						if (doppler_mode == True):
 							update_doppler()
