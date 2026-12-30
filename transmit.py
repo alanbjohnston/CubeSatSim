@@ -208,12 +208,12 @@ def camera_photo():
 		f.close()
 		print("Photo taken")
 		if (cam_fail == True):
-			system("cp /home/pi/CubeSatSim/sstv//sstv_image_2_320_x_256.jpeg /home/pi/CubeSatSim/camera_out.jpg")
+			system("cp /home/pi/CubeSatSim/sstv/sstv_image_1_320_x_256.jpeg /home/pi/CubeSatSim/camera_out.jpg")
 			print("Using stored image")
 			stored_image = True
 	except Exception as e:
 		print(f"An error occurred: {e}")
-		system("cp /home/pi/CubeSatSim/sstv//sstv_image_2_320_x_256.jpeg /home/pi/CubeSatSim/camera_out.jpg")
+		system("cp /home/pi/CubeSatSim/sstv/sstv_image_2_320_x_256.jpeg /home/pi/CubeSatSim/camera_out.jpg")
 		print("Using stored image")
 		stored_image = True
 	if (stored_image == False):	
