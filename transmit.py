@@ -223,7 +223,7 @@ def camera_photo():
 	global os_version
 #	camera_test()
 #	sim_failure_check()
-	system("sudo rm /home/pi/CubeSatSim/camera_out.jpg")
+	system("sudo rm /home/pi/CubeSatSim/camera_out.jpg > /dev/null 2>&1")
 	stored_image = False
 	try:
 		if os_version != "bullseye":
