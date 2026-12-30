@@ -221,7 +221,7 @@ def camera_photo():
 	global cam_fail
 	global camera_present
 	global os_version
-	camera_test()
+#	camera_test()
 #	sim_failure_check()
 	system("sudo rm /home/pi/CubeSatSim/camera_out.jpg")
 	stored_image = False
@@ -233,15 +233,24 @@ def camera_photo():
 		f = open("/home/pi/CubeSatSim/camera_out.jpg")
 		f.close()
 		print("Photo taken")
+		sim_failure_check()
 		if (cam_fail == True):
+			print("Camera not being used due to simulated failure")
+			camera_present = 0
 			system("cp /home/pi/CubeSatSim/sstv/sstv_image_1_320_x_256.jpg /home/pi/CubeSatSim/camera_out.jpg")
 			print("Using stored image")
-			stored_image = True
+			stored_image = True			
+		else:	
+			print("Camera present")
+			camera_present = 1
 	except Exception as e:
+		print("No camera available")
+		print(" -> if camera plugged in, is software enabled?")
 		print(f"An error occurred: {e}")
 		system("cp /home/pi/CubeSatSim/sstv/sstv_image_2_320_x_256.jpeg /home/pi/CubeSatSim/camera_out.jpg")
 		print("Using stored image")
 		stored_image = True
+		camera_present = 0
 	if (stored_image == False):	
 		file='/home/pi/CubeSatSim/camera_out.jpg'
 		font1 = ImageFont.truetype('DejaVuSerif.ttf', 20)
@@ -1254,7 +1263,8 @@ if __name__ == "__main__":
 #			command_control_check()	
 			output (ptt, 1)
 			output(pd, 1)
-			camera_test()
+#			camera_test()
+			camera_photo()
 ##			try: 
 ##				print("Testing for camera")
 ##				if os_version != "bullseye":
