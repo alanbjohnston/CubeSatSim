@@ -1239,8 +1239,13 @@ if __name__ == "__main__":
 					system("raspistill -n -o /home/pi/CubeSatSim/camera_out.jpg -w 320 -h 256")			
 				f = open("/home/pi/CubeSatSim/camera_out.jpg")
 				f.close()
-				print("Camera present")
-				camera_present = 1
+				sim_failure_check()
+				if (cam_fail == True):
+					print("Camera not being used due to simulated failure")
+					camera_present = 0
+				else:	
+					print("Camera present")
+					camera_present = 1
 #				camera.close()
 			except:
 				print("No camera available")
