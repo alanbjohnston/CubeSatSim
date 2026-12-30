@@ -1264,7 +1264,11 @@ if __name__ == "__main__":
 			output (ptt, 1)
 			output(pd, 1)
 #			camera_test()
-			camera_photo()
+			print("Testing for camera")
+			if camera_photo():
+				print("Camera present")
+			else:
+				print("Camera not present")
 ##			try: 
 ##				print("Testing for camera")
 ##				if os_version != "bullseye":
