@@ -192,11 +192,37 @@ def increment_mode():
 	except Exception as e:
 		print(f"An error occurred: {e}")
 		print("can't write to .mode file")
-		
+
+def camera_test():
+	global os_version
+	global cam_fail
+	global camera_present
+	try:
+		print("Testing for camera")
+		if os_version != "bullseye":
+			system("rpicam-still -n -o /home/pi/CubeSatSim/camera_out.jpg --width 320 --height 256") #  > /dev/null 2>&1")
+		else:
+			system("raspistill -n -o /home/pi/CubeSatSim/camera_out.jpg -w 320 -h 256")			
+		f = open("/home/pi/CubeSatSim/camera_out.jpg")
+		f.close()
+		sim_failure_check()
+		if (cam_fail == True):
+			print("Camera not being used due to simulated failure")
+			camera_present = 0
+		else:	
+			print("Camera present")
+			camera_present = 1
+	except:
+		print("No camera available")
+		print(" -> if camera plugged in, is software enabled?")
+		camera_present = 0
+	
 def camera_photo():
 	global cam_fail
+	global camera_present
 	global os_version
-	sim_failure_check()
+	camera_test()
+#	sim_failure_check()
 	system("sudo rm /home/pi/CubeSatSim/camera_out.jpg")
 	stored_image = False
 	try:
@@ -1227,30 +1253,28 @@ if __name__ == "__main__":
 			print("SSTV")
 #			command_control_check()	
 			output (ptt, 1)
-			output(pd, 1)			
-			try: 
-#				from picamera import PiCamera
-#					from pysstv.sstv import SSTV
-#				camera = PiCamera()
-				print("Testing for camera")
-				if os_version != "bullseye":
-					system("rpicam-still -n -o /home/pi/CubeSatSim/camera_out.jpg --width 320 --height 256") #  > /dev/null 2>&1")
-				else:
-					system("raspistill -n -o /home/pi/CubeSatSim/camera_out.jpg -w 320 -h 256")			
-				f = open("/home/pi/CubeSatSim/camera_out.jpg")
-				f.close()
-				sim_failure_check()
-				if (cam_fail == True):
-					print("Camera not being used due to simulated failure")
-					camera_present = 0
-				else:	
-					print("Camera present")
-					camera_present = 1
-#				camera.close()
-			except:
-				print("No camera available")
-				print(" -> if camera plugged in, is software enabled?")
-				camera_present = 0
+			output(pd, 1)
+			camera_test()
+##			try: 
+##				print("Testing for camera")
+##				if os_version != "bullseye":
+##					system("rpicam-still -n -o /home/pi/CubeSatSim/camera_out.jpg --width 320 --height 256") #  > /dev/null 2>&1")
+##				else:
+##					system("raspistill -n -o /home/pi/CubeSatSim/camera_out.jpg -w 320 -h 256")			
+##				f = open("/home/pi/CubeSatSim/camera_out.jpg")
+##				f.close()
+##				sim_failure_check()
+##				if (cam_fail == True):
+##					print("Camera not being used due to simulated failure")
+##					camera_present = 0
+##				else:	
+##					print("Camera present")
+##					camera_present = 1
+###				camera.close()
+##			except:
+##				print("No camera available")
+##				print(" -> if camera plugged in, is software enabled?")
+##				camera_present = 0
 
 #				while 1:
 			output(txLed, 0)
