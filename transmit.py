@@ -29,7 +29,8 @@ def uptime_seconds():
 		return uptime		
 	except Exception as e:
 		print(f"An error occurred: {e}")	
-		print(" failed") 
+		print(" failed")
+		return 0
 
 def input(pin):
 	# command = "gpio -g read " + str(pin)
