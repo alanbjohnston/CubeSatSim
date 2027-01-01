@@ -177,7 +177,9 @@ if not GPIO.input(push_button) or hotspot_default == "yes": # if pushbutton is h
 		GPIO.output(powerPin, 0)
 		success = 1
 		count = 0
-		while (success != 0) and (count < 5):		
+		while (success != 0) and (count < 5):	
+			result = subprocess.run(['sudo', 'systemctl', 'start', 'NetworkManager'], capture_output=True, text=True)
+			print(result, flush=True) #.stdout)
 			result = subprocess.run(['nmcli', 'device', 'wifi', 'hotspot', 'con-name', 'Hotspot', 'ifname', 'wlan0', 'ssid', hotspot_ssid, 'password', hotspot_password], capture_output=True, text=True)
 			print(result, flush=True) #.stdout)
 			count = count + 1
