@@ -614,6 +614,8 @@ elif [[ $(grep 'trixie' /etc/os-release) ]]; then
 	  sudo sh -c 'echo "\n" >> /boot/firmware/config.txt'
 	
 	  sudo sed -i 's/managed=false/managed=true/g' /etc/NetworkManager/NetworkManager.conf # allow nmcli to manage WiFi
+
+	  sudo nmcli connection modify Hotspot 802-11-wireless-security.pmf 1
 	
 	FILE=/boot/firmware/cmdline.txt
 	if [[ $(grep "vc4.force_hotplug=1" $FILE) ]]; then
